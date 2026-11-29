@@ -3,7 +3,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>2026 观影报告 · 138 部</title>
-<style>
+<link rel="stylesheet" href="2026.Theme.css">
+  <style>
 /* ============================================================================
    2026 观影报告 · 样式表（唯一一份 CSS）
    ----------------------------------------------------------------------------
@@ -43,52 +44,18 @@
    · 布局优先用 grid/flex + gap，块间距多用 clamp() 适配窄屏。
    ============================================================================ */
 
-
-
   /* ─────────────────────────────────────────────────────────────
      §0 设计变量 —— 改配色/字体/内容宽度只动这里
      ───────────────────────────────────────────────────────────── */
   :root{
-    --bg:#08080a;
     --panel:#101014;
-    --line:rgba(255,255,255,.09);
-    --line-2:rgba(255,255,255,.16);
-    --ink:#ece6dc;
-    --dim:#8e8578;
-    --dim-2:#6b645b;
-    --gold:#d8a657;
-    --gold-2:#f0cf95;
     --red:#c1554a;
-    --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;
-    --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
-    --mono:"SF Mono",ui-monospace,Consolas,"JetBrains Mono",monospace;
     --max:1180px;
   }
 
   /* ─────────────────────────────────────────────────────────────
      §1 基础版式 —— 背景光晕 + 胶片颗粒（body::before/::after）
      ───────────────────────────────────────────────────────────── */
-  *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:var(--sans);line-height:1.75;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(900px 600px at 12% -8%, rgba(216,166,87,.13), transparent 62%),
-      radial-gradient(760px 520px at 92% 8%, rgba(193,85,74,.09), transparent 60%),
-      radial-gradient(900px 700px at 60% 108%, rgba(127,168,143,.06), transparent 62%);
-  }
-  body::after{
-    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.035'/></svg>");
-  }
-  ::selection{background:rgba(216,166,87,.28)}
-  a{color:inherit;text-decoration:none}
 
   /* ---------- progress + side nav ---------- */
 
@@ -107,40 +74,17 @@
   /* ─────────────────────────────────────────────────────────────
      §3 封面 —— 2026 / 观影报告 / 总片数 / 剧集·短片 / 日期
      ───────────────────────────────────────────────────────────── */
-  .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:90px 24px;overflow:hidden}
-  .hero::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 50% 42%, rgba(216,166,87,.1), transparent 55%);
-    pointer-events:none;
-  }
+
   .sprocket{position:absolute;top:0;bottom:0;width:26px;opacity:.35;
     background:repeating-linear-gradient(to bottom,transparent 0 14px,rgba(255,255,255,.16) 14px 26px,transparent 26px 40px);
     mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);
   }
   .sprocket.l{left:0}.sprocket.r{right:0}
-  .hero-inner{position:relative;text-align:center;max-width:900px;z-index:2}
-  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.42em;color:var(--gold);margin:0 0 30px;text-transform:uppercase}
-  .hero-year{
-    font-family:var(--serif);font-weight:700;line-height:.82;
-    font-size:clamp(88px,17vw,220px);letter-spacing:-.02em;margin:0;
-    background:linear-gradient(180deg,#f6e5c6 0%,#d8a657 45%,#8a6425 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 12px 40px rgba(216,166,87,.18));
-  }
-  .hero-title{font-family:var(--serif);font-size:clamp(26px,4.4vw,46px);letter-spacing:.5em;text-indent:.5em;font-weight:400;margin:14px 0 0;color:#e6dccb}
-  .hero-rule{width:64px;height:1px;background:var(--line-2);margin:36px auto 30px}
+
   .hero-sub{margin:16px 0 0;color:var(--dim);font-size:14px;letter-spacing:.06em}
   .hero-sub b{color:var(--ink);font-weight:500;font-family:var(--mono);letter-spacing:.02em}
   .cover-hint{margin:12px 0 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--dim-2);text-align:center}
-  .hero-count{position:relative;display:flex;align-items:baseline;justify-content:center;gap:12px;margin:8px 0 0;padding-bottom:26px}
-  .hero-count .film-tag{position:static;margin:0 0 0 -9px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--dim-2)}
-  .hero-count .n{
-    font-family:var(--serif);font-size:clamp(72px,12vw,150px);font-weight:700;line-height:1.05;
-    background:linear-gradient(180deg,#fff6e6,#e7c188 60%,#b98a3f);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    font-variant-numeric:tabular-nums;
-  }
-  .hero-count .u{font-family:var(--serif);font-size:20px;color:var(--gold);letter-spacing:.2em}
+
   .scroll-cue{display:inline-flex;flex-direction:column;align-items:center;gap:10px;margin-top:64px;font-size:10px;font-family:var(--mono);letter-spacing:.3em;color:var(--dim-2);text-transform:uppercase}
   .scroll-cue i{display:block;width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drop 2.2s ease-in-out infinite}
   @keyframes drop{0%,100%{opacity:.25;transform:scaleY(.5);transform-origin:top}50%{opacity:1;transform:scaleY(1)}}
@@ -184,8 +128,7 @@
   /* ─────────────────────────────────────────────────────────────
      §14b 悬浮提示（悬停柱子时跟随鼠标）
      ───────────────────────────────────────────────────────────── */
-  .tip{position:fixed;z-index:80;pointer-events:none;background:#16161c;border:1px solid var(--line-2);padding:12px 16px;border-radius:3px;font-size:12.5px;line-height:1.7;opacity:0;transform:translateY(6px);transition:.18s;max-width:260px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
-  .tip.show{opacity:1;transform:none}
+
   .tip b{color:var(--gold-2);font-weight:600;font-family:var(--serif);font-size:14px}
   .tip .m{color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.14em;display:block;margin-bottom:4px}
   .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:24px;margin-top:56px}
@@ -209,8 +152,6 @@
   .hour-axis{display:flex;gap:3px;margin-top:10px}
   .hour-axis span{flex:1;text-align:center;font-family:var(--mono);font-size:9.5px;color:var(--dim-2)}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:64px}
-  .sub-h{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--dim-2);text-transform:uppercase;margin:0 0 26px;display:flex;align-items:center;gap:12px}
-  .sub-h::after{content:"";flex:1;height:1px;background:var(--line)}
 
   /* ---------- decades ---------- */
 
@@ -232,7 +173,6 @@
   .cloud b{font-family:var(--serif);font-weight:500;color:#ddd3c2;border-bottom:1px solid rgba(216,166,87,.28);padding-bottom:2px;transition:.3s}
   .cloud b:hover{color:var(--gold-2);border-color:var(--gold)}
   .cloud b em{font-style:normal;font-family:var(--mono);font-size:9px;color:var(--dim-2);margin-left:4px;vertical-align:super}
-
 
   /* ---------- footer ---------- */
 
@@ -257,7 +197,6 @@ body.touch .lkey{display:none}
      ───────────────────────────────────────────────────────────── */
   .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
   .reveal.in{opacity:1;transform:none}
-
 
   /* ─────────────────────────────────────────────────────────────
      §16 响应式 —— 980px 折两列，640px 折单列
@@ -322,7 +261,7 @@ body.touch .lkey{display:none}
 /* 剧集 / 书籍结束语（短片不带）：与页脚电影结束语 footer .fq 同一套 UI */
 .tv-end{width:min(680px,84vw);margin:26px auto 0;font-family:var(--serif);
   font-size:clamp(16px,2.2vw,22px);line-height:2;letter-spacing:0;color:#cdc3b2;text-align:center}
-.tv-end b{display:block;margin-top:0;font-family:inherit;font-size:inherit;letter-spacing:0;color:var(--gold-2);font-weight:600}
+
 /* 聚焦时列表首行与裂缝拉开距离 */
 .hero.focus .tv-rows{margin-top:190px}
 
@@ -350,13 +289,11 @@ body.touch .lkey{display:none}
 .tv-year{grid-column:2;font-family:var(--mono);font-size:10.5px;color:var(--dim);line-height:24px;
   font-variant-numeric:tabular-nums;white-space:nowrap}
 .tv-rate{grid-column:3;line-height:24px;text-align:right;white-space:nowrap}
-.tv-stars{font-size:10px;letter-spacing:.2em}
+
 .tv-stars b{font-weight:400;color:var(--gold);opacity:0}
 .tv-wrap.open .tv-stars b{animation:tvStar .26s ease both;animation-delay:var(--d,0s)}
-.tv-stars i{font-style:normal;color:rgba(255,255,255,.13)}
+
 @keyframes tvStar{from{opacity:0}to{opacity:1}}
-.tv-unrated{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim-2);
-  border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:1px}
 
 /* ── 聚焦：点「剧集 / 短片」，该组顶到封面计数位，正文与 Scroll 全部让位 ── */
 .hero-count{transition:opacity .28s ease}
@@ -456,10 +393,7 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
   /* ─────────────────────────────────────────────────────────────
      §8 03 出品地 —— 顶部按洲百分比条 + 下方国家排行表
      ───────────────────────────────────────────────────────────── */
-.cband{display:flex;height:62px;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}
-.cband .cg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:64px;transition:flex-grow .6s ease}
-.cband .cg b{font-family:var(--serif);font-size:14px;font-weight:600;color:#fff;letter-spacing:.06em}
-.cband .cg span{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+
 .geo-wrap{border:1px solid var(--line);border-radius:3px;padding:26px 28px 22px;
   background:linear-gradient(180deg,#101015,#0b0b0e)}
 .geo-head{display:flex;justify-content:space-between;align-items:baseline;
@@ -523,16 +457,20 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
      ───────────────────────────────────────────────────────────── */
 .yearswitch{position:fixed;top:18px;right:20px;z-index:9999;font-family:var(--sans);font-size:12px}
 .ys-btn{display:flex;align-items:center;gap:9px;padding:7px 13px 7px 15px;border-radius:99px;
-  border:1px solid rgba(255,255,255,.14);background:rgba(20,20,26,.85);color:var(--gold-2);
+  border:1px solid rgba(255,255,255,.18);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.045));color:var(--gold-2);
   font:inherit;font-weight:600;letter-spacing:.1em;cursor:pointer;
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:.22s}
-.ys-btn:hover{border-color:rgba(216,166,87,.5);background:rgba(26,26,33,.92)}
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:0 6px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.16);
+  text-shadow:0 1px 8px rgba(0,0,0,.5);transition:.22s}
+.ys-btn:hover{border-color:rgba(216,166,87,.55);background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.08));
+  box-shadow:0 8px 26px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.22)}
 .ys-caret{width:0;height:0;display:block;border-left:4px solid transparent;border-right:4px solid transparent;
   border-top:5px solid currentColor;transition:transform .25s}
 .yearswitch.open .ys-caret{transform:rotate(180deg)}
-.ys-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:132px;padding:6px;border-radius:8px;
-  background:rgba(17,17,22,.97);border:1px solid rgba(255,255,255,.12);
-  box-shadow:0 18px 42px rgba(0,0,0,.55);
+.ys-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:132px;padding:6px;border-radius:10px;
+  background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  box-shadow:0 18px 42px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);
   opacity:0;visibility:hidden;transform:translateY(-6px);transition:.22s}
 .yearswitch.open .ys-menu{opacity:1;visibility:visible;transform:none}
 .ys-menu a,.ys-menu .ys-item{display:block;padding:8px 12px;border-radius:5px;text-decoration:none;
@@ -662,7 +600,6 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
 .foot-note{margin-top:26px;font-size:11.5px;color:var(--dim-2);line-height:2;font-family:var(--mono);letter-spacing:.02em}
 .foot-note code{color:var(--gold);font-family:var(--mono);background:rgba(216,166,87,.08);padding:1px 6px;border-radius:2px}
 
-
 /* ---- responsive ---- */
 @media (max-width:980px){
   .geo-grid{grid-template-columns:1fr;gap:0}
@@ -684,8 +621,6 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
   .geo-row{grid-template-columns:66px 1fr 40px 40px;gap:9px}
 }
 
-
-
 /* ---------- 三大电影节卡片：任何宽度都保持三列一行，窄屏逐级缩小 ---------- */
 @media (max-width:560px){
   .fest{padding:16px 14px}}
@@ -695,7 +630,6 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
   .fest{padding:8px 6px}}
 @media (max-width:310px){
   .fest{padding:7px 4px}}
-
 
 @media (max-width:560px){
   .fest-grid{gap:10px}

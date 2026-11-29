@@ -11,84 +11,20 @@
    数据直接内联在 DATA 里（只有 books 一项，14 条）；图表、书架、卡片全部按 DATA.books 现算现画。
    立体书架电脑与手机都适配：电脑端一层铺满 1120px，手机端（≤760px）按屏宽重排成多层。
    ====================================================================== -->
-<style>
+<link rel="stylesheet" href="2026.Theme.css">
+  <style>
 /* ---------- 设计变量与基础版式（与观影报告同一套） ---------- */
-  :root{
-    --bg:#08080a;
-    --line:rgba(255,255,255,.09);
-    --line-2:rgba(255,255,255,.16);
-    --ink:#ece6dc;
-    --dim:#8e8578;
-    --dim-2:#6b645b;
-    --gold:#d8a657;
-    --gold-2:#f0cf95;
-    --serif:"Source Han Serif SC","Noto Serif SC","Songti SC","STSong","SimSun",serif;
-    --sans:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
-    --mono:"SF Mono",ui-monospace,Consolas,"JetBrains Mono",monospace;
-  }
 
   /* ─────────────────────────────────────────────────────────────
      §1 基础版式 —— 背景光晕 + 胶片颗粒（body::before/::after）
      ───────────────────────────────────────────────────────────── */
-  *,*::before,*::after{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--bg);color:var(--ink);
-    font-family:var(--sans);line-height:1.75;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(900px 600px at 12% -8%, rgba(216,166,87,.13), transparent 62%),
-      radial-gradient(760px 520px at 92% 8%, rgba(193,85,74,.09), transparent 60%),
-      radial-gradient(900px 700px at 60% 108%, rgba(127,168,143,.06), transparent 62%);
-  }
-  body::after{
-    content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.55;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.035'/></svg>");
-  }
-  ::selection{background:rgba(216,166,87,.28)}
-  a{color:inherit;text-decoration:none}
+
 /* ---------- 封面标题（与观影报告同一套） ---------- */
-  .hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:90px 24px;overflow:hidden}
-  .hero::before{
-    content:"";position:absolute;inset:0;
-    background:radial-gradient(circle at 50% 42%, rgba(216,166,87,.1), transparent 55%);
-    pointer-events:none;
-  }
-  .hero-inner{position:relative;text-align:center;max-width:900px;z-index:2}
-  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.42em;color:var(--gold);margin:0 0 30px;text-transform:uppercase}
-  .hero-year{
-    font-family:var(--serif);font-weight:700;line-height:.82;
-    font-size:clamp(88px,17vw,220px);letter-spacing:-.02em;margin:0;
-    background:linear-gradient(180deg,#f6e5c6 0%,#d8a657 45%,#8a6425 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 12px 40px rgba(216,166,87,.18));
-  }
-  .hero-title{font-family:var(--serif);font-size:clamp(26px,4.4vw,46px);letter-spacing:.5em;text-indent:.5em;font-weight:400;margin:14px 0 0;color:#e6dccb}
-  .hero-rule{width:64px;height:1px;background:var(--line-2);margin:36px auto 30px}
-  .hero-count{position:relative;display:flex;align-items:baseline;justify-content:center;gap:12px;margin:8px 0 0;padding-bottom:26px}
-  .hero-count .film-tag{position:static;margin:0 0 0 -9px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--dim-2)}
-  .hero-count .n{
-    font-family:var(--serif);font-size:clamp(72px,12vw,150px);font-weight:700;line-height:1.05;
-    background:linear-gradient(180deg,#fff6e6,#e7c188 60%,#b98a3f);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    font-variant-numeric:tabular-nums;
-  }
-  .hero-count .u{font-family:var(--serif);font-size:20px;color:var(--gold);letter-spacing:.2em}
 
 /* ---------- 悬浮提示 ---------- */
-  .tip{position:fixed;z-index:80;pointer-events:none;background:#16161c;border:1px solid var(--line-2);padding:12px 16px;border-radius:3px;font-size:12.5px;line-height:1.7;opacity:0;transform:translateY(6px);transition:.18s;max-width:260px;box-shadow:0 18px 40px rgba(0,0,0,.6)}
-  .tip.show{opacity:1;transform:none}
+
 /* ---------- 小标题 ---------- */
-  .sub-h{font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--dim-2);text-transform:uppercase;margin:0 0 26px;display:flex;align-items:center;gap:12px}
-  .sub-h::after{content:"";flex:1;height:1px;background:var(--line)}
-.cband{display:flex;height:62px;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin-bottom:22px}
-.cband .cg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:64px;transition:flex-grow .6s ease}
-.cband .cg b{font-family:var(--serif);font-size:14px;font-weight:600;color:#fff;letter-spacing:.06em}
-.cband .cg span{font-family:var(--mono);font-size:11px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+
 /* ---------- 书单表格 ---------- */
 /* ── 书单表格：电脑与手机同一套列，窄屏横向滚动 ── */
 .bk-rows{width:min(860px,100%);margin:0 auto 8px}
@@ -129,11 +65,9 @@
   55%{transform:translateY(1px);opacity:1;filter:blur(0)}
   100%{transform:translateY(0);opacity:1;filter:blur(0)}
 }
-.tv-stars{font-size:10px;letter-spacing:.2em}
+
 .tv-stars b{font-weight:400;color:var(--gold)}
-.tv-stars i{font-style:normal;color:rgba(255,255,255,.13)}
-.tv-unrated{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--dim-2);
-  border-bottom:1px dashed rgba(255,255,255,.14);padding-bottom:1px}
+
 /* ---------- 本页自己的几条 ---------- */
 .bp-hero{min-height:0;align-items:flex-start;padding:104px 24px 36px}
 .bp-hero .hero-inner{min-width:0;max-width:min(1120px,calc(100vw - 48px))}   /* min-width:0：不然手机端会被 680px 宽的表格撑开 */
@@ -147,7 +81,7 @@
 /* 结束语：与影视页「写给这六季」同一套字（这段样式原来留在影视页，书籍页漏了，补在这里） */
 .tv-end{width:min(680px,84vw);margin:26px auto 0;font-family:var(--serif);
   font-size:clamp(16px,2.2vw,22px);line-height:2;letter-spacing:0;color:#cdc3b2;text-align:center}
-.tv-end b{display:block;margin-top:0;font-family:inherit;font-size:inherit;letter-spacing:0;color:var(--gold-2);font-weight:600}
+
 /* 页底小字：数据源文件名 / 报告制作 / 版权 */
 .src{margin:30px auto 0;text-align:center;font-size:11.5px;line-height:2;color:var(--dim-2);
   font-family:var(--mono);letter-spacing:.04em}
@@ -593,7 +527,7 @@
 
 <script>
 /* ================= 2026 书籍报告 ================= */
-const DATA = {"books":[{"t":"平面国","a":"[英]埃德温·A·艾勃特","pub":"上海文化出版社","py":2020,"isbn":"978-7-5535-2064-3","db":9.2,"r":5,"d":"2026-03-15","tr":"鲁冬旭","g":"科幻","w":"电子书","pg":160,"est":true,"note":"按常见版本篇幅估","dur":"3 小时 18 分","card":true},{"t":"五只小猪","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2025,"isbn":"978-7-5133-6131-6","db":8.4,"r":5,"d":"2026-06-20","tr":"周力","g":"本格推理","w":"购买实体书","pg":298,"est":false,"note":"","dur":"","card":true},{"t":"牙医谋杀案","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2023,"isbn":"978-7-5133-3945-2","db":7.9,"r":3,"d":"2026-07-05","tr":"赵飞","g":"本格推理","w":"购买实体书","pg":226,"est":false,"note":"","dur":"","card":true},{"t":"三口棺材","a":"[美]约翰·迪克森·卡尔","pub":"新星出版社","py":2024,"isbn":"978-7-5133-5664-0","db":8.1,"r":3,"d":"2026-07-09","tr":"辛可加","g":"本格推理","w":"购买实体书","pg":321,"est":false,"note":"","dur":"","card":true},{"t":"犹大之窗","a":"[美]约翰·迪克森·卡尔","pub":"新星出版社","py":2019,"isbn":"978-7-5133-3433-4","db":8.2,"r":5,"d":"2026-07-14","tr":"蔡妙","g":"本格推理","w":"购买实体书","pg":267,"est":false,"note":"","dur":"","card":true},{"t":"风声","a":"麦家","pub":"上海文艺出版社","py":2020,"isbn":"978-7-5321-7772-1","db":8.4,"r":null,"d":"2026-07-19","tr":"","g":"谍战","w":"电子书","pg":320,"est":true,"note":"按常见版本篇幅估","dur":"6 小时 15 分","card":true},{"t":"花样年华","a":"[英]汤尼·雷恩","pub":"广东人民出版社","py":2026,"isbn":"978-7-218-19003-7","db":8.1,"r":null,"d":"2026-07-20","tr":"侯弋飏","g":"电影类","w":"购买实体书","pg":157,"est":false,"note":"","dur":"","card":true},{"t":"法兰西粉末之谜","a":"[美]埃勒里·奎因","pub":"江苏凤凰文艺出版社","py":2026,"isbn":"978-7-5808-0451-8","db":7.8,"r":5,"d":"2026-07-24","tr":"王林园","g":"本格推理","w":"购买实体书","pg":363,"est":false,"note":"","dur":"","card":true},{"t":"长夜难明","a":"紫金陈","pub":"湖南文艺出版社","py":2023,"isbn":"978-7-5726-1197-1","db":8.5,"r":4,"d":"2026-07-28","tr":"","g":"社会派","w":"电子书","pg":336,"est":true,"note":"按常见版本篇幅估","dur":"5 小时 9 分","card":true},{"t":"绝叫","a":"[日]叶真中显","pub":"北京联合出版公司","py":2020,"isbn":"978-7-5596-4118-2","db":8.9,"r":5,"d":"2026-08-17","tr":"林佩瑾","g":"社会派","w":"其他","pg":427,"est":false,"note":"","dur":"","card":false},{"t":"钟表馆事件","a":"[日]绫辻行人","pub":"新星出版社","py":2016,"isbn":"978-7-5133-2095-5","db":8.3,"r":5,"d":"2026-10-23","tr":"刘羽阳","g":"新本格推理","w":"校图书馆","pg":440,"est":false,"note":"","dur":"","card":true},{"t":"阳光下的罪恶","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2025,"isbn":"978-7-5133-6067-8","db":8,"r":4,"d":"2026-11-04","tr":"于婉青","g":"本格推理","w":"校图书馆","pg":256,"est":false,"note":"","dur":"","card":true},{"t":"希腊棺材之谜","a":"[美]埃勒里·奎因","pub":"新星出版社","py":2017,"isbn":"978-7-5133-2471-7","db":8,"r":5,"d":"2026-11-25","tr":"王敬之","g":"本格推理","w":"校图书馆","pg":489,"est":false,"note":"","dur":"","card":true},{"t":"人性记录","a":"[英]阿加莎·克里斯蒂","pub":"人民文学出版社","py":"2006-5","isbn":"","db":null,"r":null,"d":"","tr":"王敬慧","g":"本格推理","w":"校图书馆","pg":284,"est":false,"note":"","dur":"","card":true}]};
+const DATA = {"books":[{"t":"平面国","a":"[英]埃德温·A·艾勃特","pub":"上海文化出版社","py":2020,"isbn":"978-7-5535-2064-3","db":9.2,"r":5,"d":"2026-03-15","tr":"鲁冬旭","g":"科幻","w":"电子书","dur":"3 小时 18 分","card":true},{"t":"五只小猪","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2025,"isbn":"978-7-5133-6131-6","db":8.4,"r":5,"d":"2026-06-20","tr":"周力","g":"本格推理","w":"购买实体书","pg":298,"est":false,"note":"","dur":"","card":true},{"t":"牙医谋杀案","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2023,"isbn":"978-7-5133-3945-2","db":7.9,"r":3,"d":"2026-07-05","tr":"赵飞","g":"本格推理","w":"购买实体书","pg":226,"est":false,"note":"","dur":"","card":true},{"t":"三口棺材","a":"[美]约翰·迪克森·卡尔","pub":"新星出版社","py":2024,"isbn":"978-7-5133-5664-0","db":8.1,"r":3,"d":"2026-07-09","tr":"辛可加","g":"本格推理","w":"购买实体书","pg":321,"est":false,"note":"","dur":"","card":true},{"t":"犹大之窗","a":"[美]约翰·迪克森·卡尔","pub":"新星出版社","py":2019,"isbn":"978-7-5133-3433-4","db":8.2,"r":5,"d":"2026-07-14","tr":"蔡妙","g":"本格推理","w":"购买实体书","pg":267,"est":false,"note":"","dur":"","card":true},{"t":"风声","a":"麦家","pub":"上海文艺出版社","py":2020,"isbn":"978-7-5321-7772-1","db":8.4,"r":null,"d":"2026-07-19","tr":"","g":"谍战","w":"电子书","dur":"6 小时 15 分","card":true},{"t":"花样年华","a":"[英]汤尼·雷恩","pub":"广东人民出版社","py":2026,"isbn":"978-7-218-19003-7","db":8.1,"r":null,"d":"2026-07-20","tr":"侯弋飏","g":"电影类","w":"购买实体书","pg":157,"est":false,"note":"","dur":"","card":true},{"t":"法兰西粉末之谜","a":"[美]埃勒里·奎因","pub":"江苏凤凰文艺出版社","py":2026,"isbn":"978-7-5808-0451-8","db":7.8,"r":5,"d":"2026-07-24","tr":"王林园","g":"本格推理","w":"购买实体书","pg":363,"est":false,"note":"","dur":"","card":true},{"t":"长夜难明","a":"紫金陈","pub":"湖南文艺出版社","py":2023,"isbn":"978-7-5726-1197-1","db":8.5,"r":4,"d":"2026-07-28","tr":"","g":"社会派","w":"电子书","dur":"5 小时 9 分","card":true},{"t":"绝叫","a":"[日]叶真中显","pub":"北京联合出版公司","py":2020,"isbn":"978-7-5596-4118-2","db":8.9,"r":5,"d":"2026-08-17","tr":"林佩瑾","g":"社会派","w":"其他","pg":427,"est":false,"note":"","dur":"","card":false},{"t":"钟表馆事件","a":"[日]绫辻行人","pub":"新星出版社","py":2016,"isbn":"978-7-5133-2095-5","db":8.3,"r":5,"d":"2026-10-23","tr":"刘羽阳","g":"新本格推理","w":"校图书馆","pg":440,"est":false,"note":"","dur":"","card":true},{"t":"阳光下的罪恶","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2025,"isbn":"978-7-5133-6067-8","db":8,"r":4,"d":"2026-11-04","tr":"于婉青","g":"本格推理","w":"校图书馆","pg":256,"est":false,"note":"","dur":"","card":true},{"t":"希腊棺材之谜","a":"[美]埃勒里·奎因","pub":"新星出版社","py":2017,"isbn":"978-7-5133-2471-7","db":8,"r":5,"d":"2026-11-25","tr":"王敬之","g":"本格推理","w":"校图书馆","pg":489,"est":false,"note":"","dur":"","card":true},{"t":"人性记录","a":"[英]阿加莎·克里斯蒂","pub":"人民文学出版社","py":"2006-5","isbn":"","db":null,"r":null,"d":"","tr":"王敬慧","g":"本格推理","w":"校图书馆","pg":284,"est":false,"note":"","dur":"","card":true}]};
 /* ---------- 小工具 ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -636,11 +570,19 @@ function showTip(html, x, y) {
   const len = s => [...String(s)].length;
   const lum = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; };
   const pad2 = n => String(n).padStart(2, '0');
+  const PPM = .9472;                     // 页 / 分钟：466.9 字/分 ÷ 492.9 字/页
+  /* "3 小时 18 分" → 198；只有分钟也要算进去，"5 小时 9 分" → 309 */
+  const durMin = s => {
+    const h = (String(s).match(/(\d+)\s*小时/) || [, 0])[1];
+    const m = (String(s).match(/(\d+)\s*分/)   || [, 0])[1];
+    return (+h) * 60 + (+m);
+  };
 
   /* 每本书的尺寸与配色。
      书高 = 书名 + 作者名的总字数，但压窄差距、整体不要太参差：
        H = 262 + (字数 − 最少字数) × 9.5（现在最少 4 字《风声》→ 262，最多 14 字《阳光下的罪恶》→ 357）。
-     书脊厚薄 = 页数（DATA 里的 pg，手录的页数）：W = 20 + 页数 × 0.105，夹在 24–70 之间。
+     书脊厚薄 = 页数（DATA 里的 pg）或阅读时长（dur，按 0.9472 页/分钟折算成等效页）：
+       W = 20 + 页数 × 0.105；手机端 px/页 用 0.05；算完再按本批最厚那本归一化（桌面 24–74 / 手机 22–46）。
      pg 为空 = 页数不写，卡片上不出这一行，书脊按中等厚度 48 画；
      card===false = 页数只拿去算厚度、卡片上不写（《绝叫》427 页就是这种）。
      w === '电子书' = 卡片上不写页数（那是按纸书篇幅估的），只写 dur；
@@ -663,20 +605,32 @@ function showTip(html, x, y) {
     b.light = lum(b.c) > .6;
   });
   const LMIN = Math.min(...BK.map(b => len(b.t) + len(b.short)));   // 最少的「书名 + 作者名」字数
-  /* 尺寸每次排版重算（不能被上一次缩放的结果污染）：
-     电脑端 H = 262 + (字数 − 最少字数) × 9.5，书脊宽 = 20 + 页数 × 0.105（夹 24–70）；
-     手机端整体按 .58 缩，书脊厚按页数 × .05（夹 22–46），让一层 7 本刚好排满屏宽 */
+  /* 尺寸每次排版重算（不能被上一次缩放的结果污染）。
+     书脊厚度有两条路径：页数 / 阅读时长（时长按 PPM = 0.9472 页/分钟折成等效页）。
+     两条共用同一套基准：BPX（px/页）和 PPM（页/分钟）；时长斜率一律由 BPX × PPM 现算，
+     不在任何地方写死 0.099456 或 0.04736。
+     算出的天然宽度 W0 再按「本批最厚那本」归一化到锚点（桌面 74 / 手机 46），
+     下限 24 / 22：最厚那本固定贴在锚点，其余等比，以后加更厚的书整架自动重新标定，
+     不会再出现两本厚度不同却被削成一样的情况。 */
   function sizeBooks(compact) {
+    const BPX = compact ? .05 : .1050;     // px / 页（手机端沿用原来的 .05，不是精确减半）
+    const CPX = BPX * PPM;                 // px / 分钟 = .099456 / .047360
+    const CAP = compact ? 46 : 74;         // 归一化锚点 = 最厚那本的宽度
+    const FLOOR = compact ? 22 : 24;       // 下限
     BK.forEach((b, i) => {
       const n = len(b.t);
       b.idx = i;
       b.H = Math.round((262 + (n + len(b.short) - LMIN) * 9.5) * (compact ? .58 : 1));
-      const w0 = b.pg ? 20 + b.pg * (compact ? .05 : .105) : 48;
-      b.W = Math.max(compact ? 22 : 24, Math.min(compact ? 46 : 70, Math.round(w0)));
+      b.W0 = b.pg  ? 20 + b.pg * BPX       // 天然宽度：这里不夹上限，交给下面归一化
+           : b.dur ? 20 + durMin(b.dur) * CPX
+           : 48;
       b.D = Math.round(b.H * (compact ? .7 : .72));
       if (compact) b.D = Math.max(b.D, 116);      // 手机端页宽下限：短书名的书（《风声》）页宽只有 90 出头，书目卡排不下
       b.x = 0;                                   // 真正的位置在 layout() 里按层排
     });
+    const MAX0 = Math.max(...BK.map(b => b.W0));
+    const S = CAP / MAX0;
+    BK.forEach(b => { b.W = Math.max(FLOOR, Math.min(CAP, Math.round(b.W0 * S))); });
   }
   sizeBooks(false);
   const HMIN = Math.min(...BK.map(b => b.H)), HMAX = Math.max(...BK.map(b => b.H));
