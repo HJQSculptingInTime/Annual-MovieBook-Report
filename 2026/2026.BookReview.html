@@ -324,7 +324,9 @@
 .au-card .aspines{margin-top:16px}
 .aspines{display:flex;align-items:flex-end;gap:10px;margin-top:18px;min-height:118px}
 .ms{display:flex;flex-direction:column;align-items:center;gap:6px}
-.ms i{display:flex;align-items:center;justify-content:center;width:var(--mw,24px);height:var(--mh,80px);border-radius:2px 2px 0 0;
+/* 书脊缩略：竖排文字，上下留出余量（底部还要让开 4px 的金色书脚），居中后靠字数撑高，不裁字 */
+.ms i{display:block;box-sizing:border-box;text-align:center;padding:8px 0 10px;
+  width:max(var(--mw,24px),14px);height:var(--mh,80px);border-radius:2px 2px 0 0;
   writing-mode:vertical-rl;text-orientation:upright;font-style:normal;font-family:var(--serif);font-size:10.5px;line-height:var(--mw,24px);letter-spacing:.06em;
   color:var(--ink);background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(255,255,255,.1) 50%,rgba(0,0,0,.46)),var(--c);
   box-shadow:inset 0 -4px 0 var(--g),inset 0 0 0 1px rgba(0,0,0,.25);white-space:nowrap;overflow:hidden}
@@ -1006,7 +1008,10 @@ function showTip(html, x, y) {
   document.getElementById('ringNote').textContent = '※ 一格就是一本书，同色即同类型';
 
   /* ---- 作者：只列阿加莎、奎因、卡尔三位（顺序：奎因在卡尔前），卡里是书脊缩略；卡上只写作者名，不带国籍前缀 ---- */
-  const ms = b => `<span class="ms" title="${esc(b.t)}"><i style="--c:${b.c};--ink:${b.light ? '#2a2521' : '#efe7d6'};--g:${GCOL[b.g]};--mw:${Math.round(b.W * .46)}px;--mh:${Math.round(62 + (b.H - HMIN) / Math.max(1, HMAX - HMIN) * 40)}px">${esc(b.t)}</i></span>`;
+  /* 书脊缩略的高度：按书名长度算，最短 63px，最长容纳 7 个字（竖排 10.5px + 上下留白 19px），
+     不再跟着 b.H / HMIN / HMAX 换算 —— 手机端 b.H 是按 0.58 缩过的，那样算出来只有 30 多像素，字就被 overflow 裁掉了 */
+  const msH = b => Math.round(Math.min(104, Math.max(63, len(b.t) * 11.5 + 19)));
+  const ms = b => `<span class="ms" title="${esc(b.t)}"><i style="--c:${b.c};--ink:${b.light ? '#2a2521' : '#efe7d6'};--g:${GCOL[b.g]};--mw:${Math.round(b.W * .46)}px;--mh:${msH(b)}px">${esc(b.t)}</i></span>`;
   const AU_KEEP = ['阿加莎·克里斯蒂', '埃勒里·奎因', '约翰·迪克森·卡尔'];
   const aus = AU_KEEP.map(name => ({ name, bs: BK.filter(b => b.short === name) })).filter(a => a.bs.length);
   document.getElementById('auGrid').innerHTML = aus.map(a => `
