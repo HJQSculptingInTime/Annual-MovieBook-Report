@@ -9,6 +9,7 @@
    ============================================================ */
 
 :root{
+  color-scheme:only dark;   /* 声明「本页只有深色」：手机浏览器不再把它当成浅色网页强行反色（书架里浅色书页被翻成黑底白字就是它干的） */
   --bg:#08080a;
   --line:rgba(255,255,255,.09);
   --line-2:rgba(255,255,255,.16);
@@ -64,7 +65,10 @@ a{color:inherit;text-decoration:none}
 
 .hero-year{
     font-family:var(--serif);font-weight:700;line-height:.82;
-    font-size:clamp(88px,17vw,220px);letter-spacing:-.02em;margin:0;
+    font-size:clamp(88px,17vw,220px);letter-spacing:-.02em;
+    /* 行高 .82 时字形比元素盒高，而背景渐变按 background-clip:text 只画在盒子（padding 区）里，
+       数字上下沿会被切掉一截（「2026」底边变平口）。用等量一正一负的 padding/margin 把绘制区撑开，版式不动 */
+    padding:.16em .03em .2em;margin:-.16em -.03em -.2em;
     background:linear-gradient(180deg,#f6e5c6 0%,#d8a657 45%,#8a6425 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     filter:drop-shadow(0 12px 40px rgba(216,166,87,.18));
