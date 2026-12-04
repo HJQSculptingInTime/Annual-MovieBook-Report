@@ -110,7 +110,7 @@
 /* ---- 立体书架 ---- */
 .shelf-fit{position:relative;width:100%}
 /* 设计坐标的宽高由脚本按屏宽写入（--dw / --dh）：电脑端固定 1120×480，手机端按屏宽重排 */
-.shelf-scale{position:relative;width:var(--dw,1120px);height:var(--dh,480px);transform-origin:0 0}
+.shelf-scale{position:relative;width:var(--dw,100%);height:var(--dh,480px);transform-origin:0 0}
 .shelf-scene{position:relative;width:var(--dw,1120px);height:var(--dh,480px);perspective:2000px;perspective-origin:50% 35%;user-select:none;
   background:
     radial-gradient(58% 62% at 50% 88%,rgba(216,166,87,.14),rgba(216,166,87,.035) 46%,transparent 72%),
@@ -736,7 +736,7 @@ function showTip(html, x, y) {
       sc = Math.min(1.75, (DW - 2 * SAFE_L) / spread);
       /* 放大只往上长：高书的头顶本来离黑框上沿就只剩几像素，按纵向余量再封一次顶（已扣掉手机端 20px 的抬升） */
       const vcap = (b.ytop - 28) / b.H;
-      sc = Math.max(.78, Math.min(sc, vcap));
+      sc = Math.max(.78, Math.min(sc, vcap, (innerWidth - 2 * SAFE_L) / spread));
     }
     const PR = COMPACT ? PROJ : 1;                  // 电脑端不放大，透视余量也不算（保持原来的位置）
     const eD = sc * PR * D, eOV = sc * PR * OV;     // 画出来实际的左右伸出量
@@ -871,7 +871,7 @@ function showTip(html, x, y) {
       slots[cur].classList.remove('open', 'closing');
       cur = -1; stage.classList.remove('has-open'); hitsBox.hidden = false; cap(false);
     }
-    const w = Math.max(240, Math.round(fitEl.clientWidth || innerWidth));
+    const w = Math.max(240, Math.min(Math.round(innerWidth), Math.round(fitEl.clientWidth || innerWidth)));
     if (!w) return;
     const compact = innerWidth <= 760;                          // 断点与 CSS 的 @media 760px 对齐
     COMPACT = compact;
