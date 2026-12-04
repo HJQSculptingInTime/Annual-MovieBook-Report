@@ -15,6 +15,9 @@
 <link rel="stylesheet" href="2026.hjq.Theme.css">
   <style>
 /* ---------- 设计变量与基础版式（与观影报告同一套） ---------- */
+/* 微信 / QQ 内置浏览器（X5、XWEB）会把网页文字按 App 的「字体大小」二次放大，
+   书页里的小字被放大后行高撑爆、右页内容溢出版心。这里强制回到 100%，由页面自己控制字号 */
+html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
 
   /* ─────────────────────────────────────────────────────────────
      §1 基础版式 —— 背景光晕 + 胶片颗粒（body::before/::after）
@@ -1165,6 +1168,49 @@ function showTip(html, x, y) {
     setTimeout(settle, 300);
     setTimeout(settle, 900);
   });
+})();
+</script>
+<script>
+/* ---- 微信 / QQ 内置浏览器：压住 App 层的字号放大 ----------------------------------
+   X5 / XWEB 会在页面加载后再往 <html> 上写一次 text-size-adjust（行内样式），
+   只靠 CSS 的 !important 有时会被它盖掉，所以头两秒反复写回 100%。 */
+(function () {
+  const d = document.documentElement, b = document.body;
+  function lock() {
+    try {
+      d.style.setProperty('-webkit-text-size-adjust', '100%', 'important');
+      if (b) b.style.setProperty('-webkit-text-size-adjust', '100%', 'important');
+    } catch (e) { }
+  }
+  lock();
+  let n = 0;
+  const t = setInterval(function () { lock(); if (++n > 28) clearInterval(t); }, 100);
+  addEventListener('load', lock);
+})();
+
+/* ---- 内嵌浏览器体检（地址后加 ?diag=1 才出现）：量不到就截图这张给它看 ---------- */
+(function () {
+  if (!/[?&]diag=1/.test(location.search)) return;
+  const box = document.createElement('div');
+  box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.86);'
+    + 'color:#5f5;font:11px/1.5 ui-monospace,Consolas,monospace;padding:7px 9px;white-space:pre-wrap;pointer-events:none';
+  addEventListener('DOMContentLoaded', () => document.body.appendChild(box));
+  setInterval(function () {
+    const s = document.querySelector('.slot.open') || document.querySelector('.slot');
+    const pg = s && s.querySelector('.pg');
+    const fit = document.getElementById('shelfFit');
+    const dd = pg && pg.querySelector('dd');
+    const h5 = pg && pg.querySelector('h5');
+    const cs = s ? getComputedStyle(s) : null;
+    box.textContent = [
+      'iw=' + innerWidth + '  dpr=' + (devicePixelRatio || 1) + '  fit=' + (fit ? fit.clientWidth : '-'),
+      'sc=' + (cs ? cs.getPropertyValue('--sc').trim() : '-') + '  x1=' + (cs ? cs.getPropertyValue('--x1').trim() : '-'),
+      'fs dd=' + (dd ? getComputedStyle(dd).fontSize : '-') + '  h5=' + (h5 ? getComputedStyle(h5).fontSize : '-'),
+      'pg sw/cw=' + (pg ? pg.scrollWidth + '/' + pg.clientWidth : '-'),
+      'doc sw/cw=' + document.documentElement.scrollWidth + '/' + document.documentElement.clientWidth,
+      'tsa=' + (getComputedStyle(document.documentElement).webkitTextSizeAdjust || 'n/a')
+    ].join('\n');
+  }, 400);
 })();
 </script>
 </body>
