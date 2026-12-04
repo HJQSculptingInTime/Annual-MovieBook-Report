@@ -193,6 +193,7 @@ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
 .b-page{inset:0;transform:translateZ(-2px);
   background:linear-gradient(90deg,rgba(0,0,0,.13),rgba(0,0,0,0) 16px),#efe7d6}
 .pg{position:absolute;inset:0;padding:15px 15px 13px;color:#2a2521;opacity:0;transition:opacity .35s}
+.pg-in{transform-origin:0 0}
 .slot.open .pg{opacity:1;transition-delay:.55s}
 .pg h5{margin:0;font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.3;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pg .ps{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:#8d8172;
@@ -699,7 +700,7 @@ function showTip(html, x, y) {
       <div class="fc b-spine"><span class="sp-no">${no}</span><span class="sp-rule"></span><span class="sp-t">${esc(b.t)}</span><span class="sp-a">${vwho(b)}</span></div>
       <div class="fc b-fore"></div>
       <div class="fc b-top"></div>
-      <div class="fc b-page"><div class="pg">
+      <div class="fc b-page"><div class="pg"><div class="pg-in">
         <h5>${esc(b.t)}</h5>
         <div class="ps"><span>BOOK CARD</span><span>NO.${no}</span></div>
         <dl>
@@ -715,7 +716,7 @@ function showTip(html, x, y) {
           <dt>类型</dt><dd><i class="dot" style="background:${GCOL[b.g]}"></i>${esc(b.g)}</dd>
           <dt>读完</dt><dd class="mono">${b.d ? String(b.d).replace(/-/g, '.') : '—'}</dd>
         </dl>
-      </div></div>
+      </div></div></div>
       <div class="b-cover">
         <div class="fc cv-front"><span class="cv-frame"></span><span class="cv-year">${b.py ?? ''}</span><span class="cv-t">${esc(b.t)}</span><span class="cv-a">${esc(b.short)}</span><span class="cv-pub">${esc(b.pub)}</span></div>
         <div class="fc cv-in"><span class="ci-frame"></span><span class="ci-t">${esc(b.t)}</span><span class="ci-a">${vwho(b)}</span><span class="ci-p">${esc(b.pub)} · ${b.py ?? ''}</span></div>
@@ -791,6 +792,31 @@ function showTip(html, x, y) {
   }
 
   let cur = -1, busy = false;
+  /* ---- 右下目录卡兜底：不猜内核怎么放大字，量出来超了就整块等比缩回去 ----
+     微信 / QQ 的 X5、XWEB 会按 App 里的字号档位（或最小字号）把 6–9px 的小字强行拉大，
+     「北京联合出版公司」「ISBN」就折行、最后几行被挤出书页；华为浏览器是原生 Chromium，不动这些字。
+     这里不依赖任何内核特性：量内容自然高度，超出书页可用高度就 transform 缩放，正常环境量出来 k=1 不动。 */
+  function fitPage(i) {
+    const sl = slots[i]; if (!sl) return;
+    const pg = sl.querySelector('.pg'); if (!pg) return;
+    const box = pg.firstElementChild;
+    if (!box || !box.classList.contains('pg-in')) return;
+    box.style.transform = ''; box.style.width = '100%'; box.style.transformOrigin = '0 0';
+    const cs = getComputedStyle(pg);
+    const availW = pg.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+    const availH = pg.clientHeight - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0);
+    const natH = box.offsetHeight, natW = box.scrollWidth;
+    if (!availW || !availH || !natH) return;
+    let k = Math.min(1, availH / natH, availW / Math.max(availW, natW));
+    k = Math.max(.55, Math.floor(k * 100) / 100);
+    if (k < .99) {
+      box.style.transform = 'scale(' + k + ')';
+      box.style.width = (100 / k).toFixed(2) + '%';
+    }
+    window.__bkPageK = k;
+    window.__bkPageFix = 'iw=' + innerWidth + ' fit=' + fitEl.clientWidth + ' pg=' + pg.clientWidth + 'x' + pg.clientHeight
+      + ' nat=' + Math.round(natW) + 'x' + natH + ' avail=' + Math.round(availW) + 'x' + Math.round(availH) + ' k=' + k;
+  }
   function close() {
     if (cur < 0) return;
     const i = cur; cur = -1;
@@ -817,6 +843,9 @@ function showTip(html, x, y) {
     slots[i].classList.remove('closing');
     slots[i].classList.add('open');
     cap(true);
+    fitPage(i);
+    setTimeout(function () { if (cur === i) fitPage(i); }, 700);   // 字体/换行落定后再量一遍
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (cur === i) fitPage(i); });
   }
 
   /* ---- 点击热区（不带 3D 变换的透明层）：键盘、悬停、点击都落在这上面 ---- */
@@ -1017,6 +1046,23 @@ function showTip(html, x, y) {
   layout();
   wrap.querySelector('.bk-rows').classList.add('in');     // 表格逐行展开（只在该模式显示时看得到）
 
+  /* 微信 / QQ 有时先按「还没套上外层样式的宽度」把版面算完，之后宽度变了却不再触发 resize，
+     整座书架就按偏宽的比例放着（右侧溢出）。这里盯住量尺元素，实际宽高变了就重排一次。 */
+  let lastFitW = Math.round(fitEl.getBoundingClientRect().width);
+  if (window.ResizeObserver) {
+    let pend = 0;
+    new ResizeObserver(function () {
+      const now = Math.round(fitEl.getBoundingClientRect().width);
+      if (!now || Math.abs(now - lastFitW) <= 2) return;
+      lastFitW = now;
+      clearTimeout(pend);
+      pend = setTimeout(layout, 140);
+    }).observe(fitEl);
+  }
+  addEventListener('load', function () {
+    if (Math.abs(fitEl.getBoundingClientRect().width - lastFitW) > 2) { lastFitW = Math.round(fitEl.getBoundingClientRect().width); layout(); }
+  });
+
 
   /* ---- 类型环：一格一本、等角不等值，外沿高低 = 书脊高矮 ---- */
   const ring = document.getElementById('bkRing');
@@ -1188,14 +1234,23 @@ function showTip(html, x, y) {
   addEventListener('load', lock);
 })();
 
-/* ---- 内嵌浏览器体检（地址后加 ?diag=1 才出现）：量不到就截图这张给它看 ---------- */
+/* ---- 内嵌浏览器体检：地址后加 ?diag=1，或书页内容被强缩（说明内核放大了字）时自动出现 -------- */
 (function () {
-  if (!/[?&]diag=1/.test(location.search)) return;
-  const box = document.createElement('div');
-  box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.86);'
-    + 'color:#5f5;font:11px/1.5 ui-monospace,Consolas,monospace;padding:7px 9px;white-space:pre-wrap;pointer-events:none';
-  addEventListener('DOMContentLoaded', () => document.body.appendChild(box));
-  setInterval(function () {
+  const forced = /[?&]diag=1/.test(location.search);
+  let box = null;
+  function build() {
+    if (box) return;
+    box = document.createElement('div');
+    box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.86);'
+      + 'color:#5f5;font:11px/1.5 ui-monospace,Consolas,monospace;padding:7px 9px;white-space:pre-wrap;pointer-events:none';
+    (document.body || document.documentElement).appendChild(box);
+    setInterval(fill, 400);
+    fill();
+    /* 只在打开书的头 8 秒露个脸：证明「内核放大了字」这件事，之后自动消失 */
+    setTimeout(function () { box.style.transition = 'opacity .6s'; box.style.opacity = '0'; }, 8000);
+  }
+  function fill() {
+    if (!box) return;
     const s = document.querySelector('.slot.open') || document.querySelector('.slot');
     const pg = s && s.querySelector('.pg');
     const fit = document.getElementById('shelfFit');
@@ -1203,14 +1258,15 @@ function showTip(html, x, y) {
     const h5 = pg && pg.querySelector('h5');
     const cs = s ? getComputedStyle(s) : null;
     box.textContent = [
+      window.__bkPageFix || 'k=1（书页未超框）',
       'iw=' + innerWidth + '  dpr=' + (devicePixelRatio || 1) + '  fit=' + (fit ? fit.clientWidth : '-'),
-      'sc=' + (cs ? cs.getPropertyValue('--sc').trim() : '-') + '  x1=' + (cs ? cs.getPropertyValue('--x1').trim() : '-'),
-      'fs dd=' + (dd ? getComputedStyle(dd).fontSize : '-') + '  h5=' + (h5 ? getComputedStyle(h5).fontSize : '-'),
-      'pg sw/cw=' + (pg ? pg.scrollWidth + '/' + pg.clientWidth : '-'),
-      'doc sw/cw=' + document.documentElement.scrollWidth + '/' + document.documentElement.clientWidth,
-      'tsa=' + (getComputedStyle(document.documentElement).webkitTextSizeAdjust || 'n/a')
+      'sc=' + (cs ? cs.getPropertyValue('--sc').trim() : '-') + '  x1=' + (cs ? cs.getPropertyValue('--x1').trim() : '-')
+        + '  dd=' + (dd ? getComputedStyle(dd).fontSize : '-') + '  h5=' + (h5 ? getComputedStyle(h5).fontSize : '-')
     ].join('\n');
-  }, 400);
+  }
+  if (forced) { if (document.body) build(); else addEventListener('DOMContentLoaded', build); return; }
+  /* 没有参数：只在「书页被强缩」时自己冒出来（正常环境永远不会出现） */
+  setInterval(function () { if (window.__bkPageK && window.__bkPageK < .95) build(); }, 1200);
 })();
 </script>
 </body>
