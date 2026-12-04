@@ -23,13 +23,6 @@ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
      §1 基础版式 —— 背景光晕 + 胶片颗粒（body::before/::after）
      ───────────────────────────────────────────────────────────── */
 
-/* ---------- 封面标题（与观影报告同一套） ---------- */
-
-/* ---------- 悬浮提示 ---------- */
-
-/* ---------- 小标题 ---------- */
-
-/* ---------- 书单表格 ---------- */
 /* ── 书单表格：电脑与手机同一套列，窄屏横向滚动 ── */
 .bk-rows{width:min(860px,100%);margin:0 auto 8px}
 .bk-end{width:min(860px,100%);margin-left:auto;margin-right:auto}
@@ -49,7 +42,6 @@ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
   animation-delay:calc(.06s + var(--i,0) * .06s)}
 /* 电脑 / 手机同一套五列：书名 / 作者 / 出版社 / ISBN / 评分；窄屏改为横向滚动，不再收成两行 */
 .bk-isbn{display:inline}
-.bk-year{display:none}
 @media (max-width:720px){
   .bk-rows{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:6px;
     scrollbar-width:thin;scrollbar-color:rgba(216,166,87,.32) rgba(255,255,255,.05)}
@@ -60,7 +52,7 @@ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
 }
 /* 一行放不下 → 两行，并隐去 ISBN / 年份（仅电脑端备用） */
 .bk-row.two{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 62px;grid-template-areas:"t t s" "a p s";row-gap:3px}
-.bk-row.two .bk-isbn,.bk-row.two .bk-year{display:none}
+.bk-row.two .bk-isbn{display:none}
 /* 再窄 → 隐去出版社 */
 .bk-row.two.no-pub{grid-template-columns:minmax(0,1fr) 62px;grid-template-areas:"t s" "a s"}
 .bk-row.two.no-pub .bk-p{display:none}
@@ -228,7 +220,7 @@ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
   font-size:var(--cfs,24px);line-height:1.15;letter-spacing:.16em;max-height:calc(100% - 78px);overflow:hidden}
 .ci-a{position:absolute;right:calc(22px + var(--cfs,24px) * 1.55);top:34px;writing-mode:vertical-rl;text-orientation:upright;
   font-family:var(--serif);font-size:11px;line-height:1;letter-spacing:.2em;color:#5a5046;max-height:calc(100% - 78px);overflow:hidden}
-.ci-p{position:absolute;left:20px;bottom:18px;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:#6b6055}
+.ci-p{position:absolute;left:20px;bottom:22px;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;color:#6b6055}
 
 /* 书架下方说明条 */
 .shelf-cap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;
@@ -255,8 +247,8 @@ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
   .pg{padding:7px 7px 6px;overflow:hidden}
   .pg h5{font-size:11.5px;line-height:1.25;white-space:normal;overflow:visible}
   .pg .ps{font-size:6px;letter-spacing:.08em;padding:2px 0 3px;margin-bottom:3px}
-  .pg dl{grid-template-columns:26px minmax(0,1fr);column-gap:3px;row-gap:0}
-  .pg dt{font-size:6.2px;padding-top:1.6px;letter-spacing:0}
+  .pg dl{grid-template-columns:max-content minmax(0,1fr);column-gap:3px;row-gap:0}   /* 标签列按字面宽度自适应：写死 26px 时「出版社 / 出版年份 / 书籍来源」会折行 */
+  .pg dt{font-size:6.2px;padding-top:1.6px;letter-spacing:0;white-space:nowrap}
   /* 手机端页面窄，值一律允许折行，不再省略号截断 */
   .pg dd{font-size:8.2px;line-height:1.25;white-space:normal;word-break:break-word;overflow:visible;text-overflow:clip}
   .pg dd.mono{font-size:6.6px;padding-top:1.4px;letter-spacing:0}
@@ -266,11 +258,11 @@ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
   .cv-year{top:9px;font-size:6.5px;letter-spacing:.16em}
   .cv-t{left:11px;top:22px;max-height:calc(100% - 52px);letter-spacing:.08em}
   .cv-a{right:12px;bottom:22px;font-size:8px;letter-spacing:.12em}
-  .cv-pub{bottom:8px;font-size:6px;letter-spacing:.14em}
+  .cv-pub{bottom:12px;font-size:6px;letter-spacing:.14em}
   .ci-frame{inset:7px}
   .ci-t{right:11px;top:18px;max-height:calc(100% - 42px);letter-spacing:.08em}
   .ci-a{right:calc(11px + var(--cfs,16px) * 1.5);top:20px;font-size:7.5px}
-  .ci-p{left:10px;bottom:9px;font-size:6.5px}
+  .ci-p{left:10px;bottom:15px;font-size:6.5px}
   .shelf-cap{font-size:10px;line-height:1.7;gap:10px;margin-top:16px;min-height:0}
   .shelf-cap b{font-size:12.5px}
   .shelf-nav button{padding:9px 14px;font-size:11px}
@@ -393,17 +385,17 @@ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
 <div class="tip" id="tip"></div>
 <nav class="bp-nav" aria-label="返回"><a href="2026.hjq.MovieReview.html">← 2026 观影报告</a></nav>
 
-<header class="hero bp-hero" id="s00">
+<header class="hero bp-hero">
   <div class="hero-inner">
     <p class="eyebrow">Book · Annual Review · 2026</p>
     <div class="hero-year">2026</div>
     <h1 class="hero-title">书籍报告</h1>
     <div class="hero-rule"></div>
-    <div class="hero-count"><span class="n" id="coverN">14</span><span class="u">本</span><span class="film-tag">读过的书</span></div>
+    <div class="hero-count"><span class="n">14</span><span class="u">本</span><span class="film-tag">读过的书</span></div>
 <div id="bkWrap" data-mode="shelf">
       <div class="tv-stage">
         <!-- 导语 + 模式切换 + 立体书架：电脑 / 手机都显示（手机端每层 6–7 本、按本数自动叠层）
-             书脊、热区、卡片全部由脚本按 DATA.books 生成（搜「立体书架」）。下面的 .bk-rows 是手写的书单，改书要两处一起补 -->
+             书脊、热区、卡片、下面的书单表格全部由脚本按 DATA.books 生成，加书只改 DATA 一处 -->
         <div class="bk-focus-only bk-top">
           <p class="bk-lede" id="bkLede"></p>
           <div class="bk-modebar">
@@ -435,122 +427,9 @@ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
           </div>
         </div>
 
-        <div class="bk-rows">
-          <div class="bk-row" style="--i:0">
-            <span class="bk-t">平面国</span>
-            <span class="bk-a">[英]埃德温·A·艾勃特</span>
-            <span class="bk-p">上海文化出版社</span>
-            <span class="bk-y bk-year">2020</span>
-            <span class="bk-y bk-isbn">978-7-5535-2064-3</span>
-            <span class="bk-s tv-stars"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></span>
-          </div>
-          <div class="bk-row" style="--i:1">
-            <span class="bk-t">五只小猪</span>
-            <span class="bk-a">[英]阿加莎·克里斯蒂</span>
-            <span class="bk-p">新星出版社</span>
-            <span class="bk-y bk-year">2025</span>
-            <span class="bk-y bk-isbn">978-7-5133-6131-6</span>
-            <span class="bk-s tv-stars"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></span>
-          </div>
-          <div class="bk-row" style="--i:2">
-            <span class="bk-t">牙医谋杀案</span>
-            <span class="bk-a">[英]阿加莎·克里斯蒂</span>
-            <span class="bk-p">新星出版社</span>
-            <span class="bk-y bk-year">2023</span>
-            <span class="bk-y bk-isbn">978-7-5133-3945-2</span>
-            <span class="bk-s tv-stars"><b>★</b><b>★</b><b>★</b><i>★</i><i>★</i></span>
-          </div>
-          <div class="bk-row" style="--i:3">
-            <span class="bk-t">三口棺材</span>
-            <span class="bk-a">[美]约翰·迪克森·卡尔</span>
-            <span class="bk-p">新星出版社</span>
-            <span class="bk-y bk-year">2024</span>
-            <span class="bk-y bk-isbn">978-7-5133-5664-0</span>
-            <span class="bk-s tv-stars"><b>★</b><b>★</b><b>★</b><i>★</i><i>★</i></span>
-          </div>
-          <div class="bk-row" style="--i:4">
-            <span class="bk-t">犹大之窗</span>
-            <span class="bk-a">[美]约翰·迪克森·卡尔</span>
-            <span class="bk-p">新星出版社</span>
-            <span class="bk-y bk-year">2019</span>
-            <span class="bk-y bk-isbn">978-7-5133-3433-4</span>
-            <span class="bk-s tv-stars"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></span>
-          </div>
-          <div class="bk-row" style="--i:5">
-            <span class="bk-t">风声</span>
-            <span class="bk-a">麦家</span>
-            <span class="bk-p">上海文艺出版社</span>
-            <span class="bk-y bk-year">2020</span>
-            <span class="bk-y bk-isbn">978-7-5321-7772-1</span>
-            <span class="bk-s"><span class="tv-unrated">未评</span></span>
-          </div>
-          <div class="bk-row" style="--i:6">
-            <span class="bk-t">花样年华</span>
-            <span class="bk-a">[英]汤尼·雷恩</span>
-            <span class="bk-p">广东人民出版社</span>
-            <span class="bk-y bk-year">2026</span>
-            <span class="bk-y bk-isbn">978-7-218-19003-7</span>
-            <span class="bk-s"><span class="tv-unrated">未评</span></span>
-          </div>
-          <div class="bk-row" style="--i:7">
-            <span class="bk-t">法兰西粉末之谜</span>
-            <span class="bk-a">[美]埃勒里·奎因</span>
-            <span class="bk-p">江苏凤凰文艺出版社</span>
-            <span class="bk-y bk-year">2026</span>
-            <span class="bk-y bk-isbn">978-7-5808-0451-8</span>
-            <span class="bk-s tv-stars"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></span>
-          </div>
-          <div class="bk-row" style="--i:8">
-            <span class="bk-t">长夜难明</span>
-            <span class="bk-a">紫金陈</span>
-            <span class="bk-p">湖南文艺出版社</span>
-            <span class="bk-y bk-year">2023</span>
-            <span class="bk-y bk-isbn">978-7-5726-1197-1</span>
-            <span class="bk-s tv-stars"><b>★</b><b>★</b><b>★</b><b>★</b><i>★</i></span>
-          </div>
-          <div class="bk-row" style="--i:9">
-            <span class="bk-t">绝叫</span>
-            <span class="bk-a">[日]叶真中显</span>
-            <span class="bk-p">北京联合出版公司</span>
-            <span class="bk-y bk-year">2020</span>
-            <span class="bk-y bk-isbn">978-7-5596-4118-2</span>
-            <span class="bk-s tv-stars"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></span>
-          </div>
-          <div class="bk-row" style="--i:10">
-            <span class="bk-t">钟表馆事件</span>
-            <span class="bk-a">[日]绫辻行人</span>
-            <span class="bk-p">新星出版社</span>
-            <span class="bk-y bk-year">2016</span>
-            <span class="bk-y bk-isbn">978-7-5133-2095-5</span>
-            <span class="bk-s tv-stars"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></span>
-          </div>
-          <div class="bk-row" style="--i:11">
-            <span class="bk-t">阳光下的罪恶</span>
-            <span class="bk-a">[英]阿加莎·克里斯蒂</span>
-            <span class="bk-p">新星出版社</span>
-            <span class="bk-y bk-year">2025</span>
-            <span class="bk-y bk-isbn">978-7-5133-6067-8</span>
-            <span class="bk-s tv-stars"><b>★</b><b>★</b><b>★</b><b>★</b><i>★</i></span>
-          </div>
-          <div class="bk-row" style="--i:12">
-            <span class="bk-t">希腊棺材之谜</span>
-            <span class="bk-a">[美]埃勒里·奎因</span>
-            <span class="bk-p">新星出版社</span>
-            <span class="bk-y bk-year">2017</span>
-            <span class="bk-y bk-isbn">978-7-5133-2471-7</span>
-            <span class="bk-s tv-stars"><b>★</b><b>★</b><b>★</b><b>★</b><b>★</b></span>
-          </div>
-          <div class="bk-row" style="--i:13">
-            <span class="bk-t">人性记录</span>
-            <span class="bk-a">[英]阿加莎·克里斯蒂</span>
-            <span class="bk-p">人民文学出版社</span>
-            <span class="bk-y bk-year">2006-5</span>
-            <span class="bk-y bk-isbn">—</span>
-            <span class="bk-s"><span class="tv-unrated">未评</span></span>
-          </div>
-        </div>
+        <div class="bk-rows" id="bkRows"></div>
         <!-- 统计图表（电脑端专属）：立体书架和表格两种模式下面都显示 -->
-        <div class="bk-stats bk-focus-only" id="detailView">
+        <div class="bk-stats bk-focus-only">
           <h3 class="sub-h">类型 · 一格一本</h3>
           <div class="ring-wrap">
             <div class="ring-box"><svg class="ring" id="bkRing" viewBox="0 0 300 300" aria-hidden="true"></svg><div class="ring-c" id="ringC"></div></div>
@@ -576,11 +455,30 @@ html,body{-webkit-text-size-adjust:100%!important;text-size-adjust:100%!importan
 
 <script>
 /* ================= 2026 书籍报告 ================= */
-const DATA = {"books":[{"t":"平面国","a":"[英]埃德温·A·艾勃特","pub":"上海文化出版社","py":2020,"isbn":"978-7-5535-2064-3","db":9.2,"r":5,"d":"2026-03-15","tr":"鲁冬旭","g":"科幻","w":"电子书","dur":"3 小时 18 分","card":true},{"t":"五只小猪","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2025,"isbn":"978-7-5133-6131-6","db":8.4,"r":5,"d":"2026-06-20","tr":"周力","g":"本格推理","w":"购买实体书","pg":298,"est":false,"note":"","dur":"","card":true},{"t":"牙医谋杀案","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2023,"isbn":"978-7-5133-3945-2","db":7.9,"r":3,"d":"2026-07-05","tr":"赵飞","g":"本格推理","w":"购买实体书","pg":226,"est":false,"note":"","dur":"","card":true},{"t":"三口棺材","a":"[美]约翰·迪克森·卡尔","pub":"新星出版社","py":2024,"isbn":"978-7-5133-5664-0","db":8.1,"r":3,"d":"2026-07-09","tr":"辛可加","g":"本格推理","w":"购买实体书","pg":321,"est":false,"note":"","dur":"","card":true},{"t":"犹大之窗","a":"[美]约翰·迪克森·卡尔","pub":"新星出版社","py":2019,"isbn":"978-7-5133-3433-4","db":8.2,"r":5,"d":"2026-07-14","tr":"蔡妙","g":"本格推理","w":"购买实体书","pg":267,"est":false,"note":"","dur":"","card":true},{"t":"风声","a":"麦家","pub":"上海文艺出版社","py":2020,"isbn":"978-7-5321-7772-1","db":8.4,"r":null,"d":"2026-07-19","tr":"","g":"谍战","w":"电子书","dur":"6 小时 15 分","card":true},{"t":"花样年华","a":"[英]汤尼·雷恩","pub":"广东人民出版社","py":2026,"isbn":"978-7-218-19003-7","db":8.1,"r":null,"d":"2026-07-20","tr":"侯弋飏","g":"电影类","w":"购买实体书","pg":157,"est":false,"note":"","dur":"","card":true},{"t":"法兰西粉末之谜","a":"[美]埃勒里·奎因","pub":"江苏凤凰文艺出版社","py":2026,"isbn":"978-7-5808-0451-8","db":7.8,"r":5,"d":"2026-07-24","tr":"王林园","g":"本格推理","w":"购买实体书","pg":363,"est":false,"note":"","dur":"","card":true},{"t":"长夜难明","a":"紫金陈","pub":"湖南文艺出版社","py":2023,"isbn":"978-7-5726-1197-1","db":8.5,"r":4,"d":"2026-07-28","tr":"","g":"社会派","w":"电子书","dur":"5 小时 9 分","card":true},{"t":"绝叫","a":"[日]叶真中显","pub":"北京联合出版公司","py":2020,"isbn":"978-7-5596-4118-2","db":8.9,"r":5,"d":"2026-08-17","tr":"林佩瑾","g":"社会派","w":"其他","pg":427,"est":false,"note":"","dur":"","card":false},{"t":"钟表馆事件","a":"[日]绫辻行人","pub":"新星出版社","py":2016,"isbn":"978-7-5133-2095-5","db":8.3,"r":5,"d":"2026-10-23","tr":"刘羽阳","g":"新本格推理","w":"校图书馆","pg":440,"est":false,"note":"","dur":"","card":true},{"t":"阳光下的罪恶","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2025,"isbn":"978-7-5133-6067-8","db":8,"r":4,"d":"2026-11-04","tr":"于婉青","g":"本格推理","w":"校图书馆","pg":256,"est":false,"note":"","dur":"","card":true},{"t":"希腊棺材之谜","a":"[美]埃勒里·奎因","pub":"新星出版社","py":2017,"isbn":"978-7-5133-2471-7","db":8,"r":5,"d":"2026-11-25","tr":"王敬之","g":"本格推理","w":"校图书馆","pg":489,"est":false,"note":"","dur":"","card":true},{"t":"人性记录","a":"[英]阿加莎·克里斯蒂","pub":"人民文学出版社","py":"2006-5","isbn":"","db":null,"r":null,"d":"","tr":"王敬慧","g":"本格推理","w":"校图书馆","pg":284,"est":false,"note":"","dur":"","card":true}]};
+const DATA = {"books":[{"t":"平面国","a":"[英]埃德温·A·艾勃特","pub":"上海文化出版社","py":2020,"isbn":"978-7-5535-2064-3","r":5,"d":"2026-03-15","tr":"鲁冬旭","g":"科幻","w":"电子书","dur":"3 小时 18 分","card":true},{"t":"五只小猪","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2025,"isbn":"978-7-5133-6131-6","r":5,"d":"2026-06-20","tr":"周力","g":"本格推理","w":"购买实体书","pg":298,"est":false,"dur":"","card":true},{"t":"牙医谋杀案","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2023,"isbn":"978-7-5133-3945-2","r":3,"d":"2026-07-05","tr":"赵飞","g":"本格推理","w":"购买实体书","pg":226,"est":false,"dur":"","card":true},{"t":"三口棺材","a":"[美]约翰·迪克森·卡尔","pub":"新星出版社","py":2024,"isbn":"978-7-5133-5664-0","r":3,"d":"2026-07-09","tr":"辛可加","g":"本格推理","w":"购买实体书","pg":321,"est":false,"dur":"","card":true},{"t":"犹大之窗","a":"[美]约翰·迪克森·卡尔","pub":"新星出版社","py":2019,"isbn":"978-7-5133-3433-4","r":5,"d":"2026-07-14","tr":"蔡妙","g":"本格推理","w":"购买实体书","pg":267,"est":false,"dur":"","card":true},{"t":"风声","a":"麦家","pub":"上海文艺出版社","py":2020,"isbn":"978-7-5321-7772-1","r":null,"d":"2026-07-19","tr":"","g":"谍战","w":"电子书","dur":"6 小时 15 分","card":true},{"t":"花样年华","a":"[英]汤尼·雷恩","pub":"广东人民出版社","py":2026,"isbn":"978-7-218-19003-7","r":null,"d":"2026-07-20","tr":"侯弋飏","g":"电影类","w":"购买实体书","pg":157,"est":false,"dur":"","card":true},{"t":"法兰西粉末之谜","a":"[美]埃勒里·奎因","pub":"江苏凤凰文艺出版社","py":2026,"isbn":"978-7-5808-0451-8","r":5,"d":"2026-07-24","tr":"王林园","g":"本格推理","w":"购买实体书","pg":363,"est":false,"dur":"","card":true},{"t":"长夜难明","a":"紫金陈","pub":"湖南文艺出版社","py":2023,"isbn":"978-7-5726-1197-1","r":4,"d":"2026-07-28","tr":"","g":"社会派","w":"电子书","dur":"5 小时 9 分","card":true},{"t":"绝叫","a":"[日]叶真中显","pub":"北京联合出版公司","py":2020,"isbn":"978-7-5596-4118-2","r":5,"d":"2026-08-17","tr":"林佩瑾","g":"社会派","w":"其他","pg":427,"est":false,"dur":"","card":false},{"t":"钟表馆事件","a":"[日]绫辻行人","pub":"新星出版社","py":2016,"isbn":"978-7-5133-2095-5","r":5,"d":"2026-10-23","tr":"刘羽阳","g":"新本格推理","w":"校图书馆","pg":440,"est":false,"dur":"","card":true},{"t":"阳光下的罪恶","a":"[英]阿加莎·克里斯蒂","pub":"新星出版社","py":2025,"isbn":"978-7-5133-6067-8","r":4,"d":"2026-11-04","tr":"于婉青","g":"本格推理","w":"校图书馆","pg":256,"est":false,"dur":"","card":true},{"t":"希腊棺材之谜","a":"[美]埃勒里·奎因","pub":"新星出版社","py":2017,"isbn":"978-7-5133-2471-7","r":5,"d":"2026-11-25","tr":"王敬之","g":"本格推理","w":"校图书馆","pg":489,"est":false,"dur":"","card":true},{"t":"人性记录","a":"[英]阿加莎·克里斯蒂","pub":"人民文学出版社","py":"2006-5","isbn":"","r":null,"d":"","tr":"王敬慧","g":"本格推理","w":"校图书馆","pg":284,"est":false,"dur":"","card":true}]};
 /* ---------- 小工具 ---------- */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- 书单表格：由 DATA.books 生成，加一本书只改 DATA 一处 ---------- */
+(() => {
+  const box = document.getElementById('bkRows');
+  if (!box) return;
+  box.innerHTML = (DATA.books || []).map((b, i) => {
+    const n = Math.max(0, Math.min(5, Number(b.r) || 0));
+    const stars = b.r == null
+      ? '<span class="bk-s"><span class="tv-unrated">未评</span></span>'
+      : '<span class="bk-s tv-stars">' + '<b>★</b>'.repeat(n) + '<i>★</i>'.repeat(5 - n) + '</span>';
+    return `<div class="bk-row" style="--i:${i}">`
+      + `<span class="bk-t">${esc(b.t)}</span>`
+      + `<span class="bk-a">${esc(b.a)}</span>`
+      + `<span class="bk-p">${esc(b.pub)}</span>`
+      + `<span class="bk-y bk-isbn">${esc(b.isbn || '—')}</span>`
+      + stars
+      + `</div>`;
+  }).join('');
+})();
 
 const tip = $('#tip');
 function showTip(html, x, y) {
@@ -592,7 +490,7 @@ function showTip(html, x, y) {
   tip.style.left = left + 'px'; tip.style.top = top + 'px';
 }
 
-/* ---------- 立体书架：全部按 DATA.books 现算现画，加一本书就补一条数据 + 一行表格 ---------- */
+/* ---------- 立体书架：全部按 DATA.books 现算现画（书脊、卡片、下面的表格、图表都取自 DATA） ---------- */
 (() => {
   const wrap = document.getElementById('bkWrap');
   const BK = (DATA.books || []).slice();
@@ -813,9 +711,6 @@ function showTip(html, x, y) {
       box.style.transform = 'scale(' + k + ')';
       box.style.width = (100 / k).toFixed(2) + '%';
     }
-    window.__bkPageK = k;
-    window.__bkPageFix = 'iw=' + innerWidth + ' fit=' + fitEl.clientWidth + ' pg=' + pg.clientWidth + 'x' + pg.clientHeight
-      + ' nat=' + Math.round(natW) + 'x' + natH + ' avail=' + Math.round(availW) + 'x' + Math.round(availH) + ' k=' + k;
   }
   function close() {
     if (cur < 0) return;
@@ -1058,10 +953,12 @@ function showTip(html, x, y) {
       clearTimeout(pend);
       pend = setTimeout(layout, 140);
     }).observe(fitEl);
+  } else {
+    /* 老内核（没有 ResizeObserver）退化成 load 时核一次宽度 */
+    addEventListener('load', function () {
+      if (Math.abs(fitEl.getBoundingClientRect().width - lastFitW) > 2) { lastFitW = Math.round(fitEl.getBoundingClientRect().width); layout(); }
+    });
   }
-  addEventListener('load', function () {
-    if (Math.abs(fitEl.getBoundingClientRect().width - lastFitW) > 2) { lastFitW = Math.round(fitEl.getBoundingClientRect().width); layout(); }
-  });
 
 
   /* ---- 类型环：一格一本、等角不等值，外沿高低 = 书脊高矮 ---- */
@@ -1233,46 +1130,7 @@ function showTip(html, x, y) {
   const t = setInterval(function () { lock(); if (++n > 28) clearInterval(t); }, 100);
   addEventListener('load', lock);
 })();
-
-/* ---- 内嵌浏览器体检：地址后加 ?diag=1，或书页内容被强缩（说明内核放大了字）时自动出现 -------- */
-(function () {
-  const forced = /[?&]diag=1/.test(location.search);
-  let box = null;
-  function build() {
-    if (box) return;
-    box = document.createElement('div');
-    box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.86);'
-      + 'color:#5f5;font:11px/1.5 ui-monospace,Consolas,monospace;padding:7px 9px;white-space:pre-wrap;pointer-events:none';
-    (document.body || document.documentElement).appendChild(box);
-    setInterval(fill, 400);
-    fill();
-    /* 只在打开书的头 8 秒露个脸：证明「内核放大了字」这件事，之后自动消失 */
-    setTimeout(function () { box.style.transition = 'opacity .6s'; box.style.opacity = '0'; }, 8000);
-  }
-  function fill() {
-    if (!box) return;
-    const s = document.querySelector('.slot.open') || document.querySelector('.slot');
-    const pg = s && s.querySelector('.pg');
-    const fit = document.getElementById('shelfFit');
-    const dd = pg && pg.querySelector('dd');
-    const h5 = pg && pg.querySelector('h5');
-    const cs = s ? getComputedStyle(s) : null;
-    box.textContent = [
-      window.__bkPageFix || 'k=1（书页未超框）',
-      'iw=' + innerWidth + '  dpr=' + (devicePixelRatio || 1) + '  fit=' + (fit ? fit.clientWidth : '-'),
-      'sc=' + (cs ? cs.getPropertyValue('--sc').trim() : '-') + '  x1=' + (cs ? cs.getPropertyValue('--x1').trim() : '-')
-        + '  dd=' + (dd ? getComputedStyle(dd).fontSize : '-') + '  h5=' + (h5 ? getComputedStyle(h5).fontSize : '-')
-    ].join('\n');
-  }
-  if (forced) { if (document.body) build(); else addEventListener('DOMContentLoaded', build); return; }
-  /* 没有参数：只在「书页被强缩」时自己冒出来（正常环境永远不会出现） */
-  setInterval(function () { if (window.__bkPageK && window.__bkPageK < .95) build(); }, 1200);
-})();
 </script>
+
 </body>
 </html>
-
-
-
-
-
