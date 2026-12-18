@@ -1495,7 +1495,6 @@ body.touch .darkness{display:none}
     <div class="sec-aside">十席已定：《可能的爱》居首，《故土》与《峡湾》并列第二。五部欧洲、四部亚洲、一部北美。</div>
   </div>
   <div id="top10wrap"></div>
-  <p class="foot-note reveal" id="posterNote">※ 海报位置已留好：把图片命名为 <code>《片名》海报.jpg</code>（也支持 png / webp），放进 <code>海报/</code> 文件夹即可自动替换；找不到图片时显示排版好的占位封面。</p>
 </section>
 
 </main>
@@ -2031,10 +2030,6 @@ const posterBases = posterRaw ? [
   `https://${posterUser.toLowerCase()}.github.io/${posterRepo}/${posterFolder}`,
   posterRaw,
 ] : [];
-
-$('#posterNote').innerHTML = posterBases.length
-  ? `※ 海报托管于独立图库 <a href="https://github.com/${esc(CONFIG.posterRepo)}/tree/main/${esc(posterFolder)}" target="_blank" rel="noopener">${esc(CONFIG.posterRepo)} / ${esc(posterFolder)}</a>，不占网页仓库容量；加载失败时依次回退本地 <code>${esc(CONFIG.posterDir)}/</code> 与占位封面。`
-  : `※ 海报位置已留好：把图片命名为 <code>《片名》海报.jpg</code>（也支持 png / webp / jpeg），放进 <code>${esc(CONFIG.posterDir)}/</code> 文件夹即可自动替换；找不到图片时显示排版好的占位封面。`;
 
 /* 海报自动加载：每处先试图库（GitHub Pages → raw.githubusercontent.com，均为 GitHub 官方），再试本地，全部失败则保留占位 */
 $$('.poster[data-name]').forEach(p => {
