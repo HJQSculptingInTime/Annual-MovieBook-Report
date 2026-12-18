@@ -626,6 +626,7 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
 
 .foot-note{margin-top:26px;font-size:11.5px;color:var(--dim-2);line-height:2;font-family:var(--mono);letter-spacing:.02em}
 .foot-note code{color:var(--gold);font-family:var(--mono);background:rgba(216,166,87,.08);padding:1px 6px;border-radius:2px}
+.foot-note a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(216,166,87,.35)}
 
 /* ---- responsive ---- */
 @media (max-width:980px){
@@ -646,7 +647,6 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
   .t10-item .body .meta{margin-top:6px}
 }
 @media (max-width:640px){
-  .kpi-row{grid-template-columns:1fr}
   .dgrid{grid-template-columns:1fr 1fr}
   .sgrid{grid-template-columns:1fr 1fr}
   .t10-item{grid-template-columns:30px 46px minmax(0,1fr);gap:0 12px;padding:12px 0}
@@ -791,6 +791,34 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
   .y26-kpis .k{font-size:6.5px}
   .y26-kpis .v{font-size:13px}
   .y26-kpis .d{font-size:7.5px}
+}
+
+/* ---------- 01 评分与体量 KPI 两格：任何宽度都两列一行，窄屏逐级缩小 ---------- */
+@media (max-width:760px){
+  .kpi{padding:26px 20px 24px}
+  .kpi .k{font-size:10px;letter-spacing:.16em}
+  .kpi .d{font-size:11.5px}
+}
+@media (max-width:560px){
+  .kpi{padding:16px 13px}
+  .kpi .k{font-size:9px;letter-spacing:.1em}
+  .kpi .v{font-size:36px;margin-top:10px}
+  .kpi .v span{font-size:12px;margin-left:5px}
+  .kpi .d{font-size:10px;margin-top:6px;line-height:1.55}
+}
+@media (max-width:420px){
+  .kpi{padding:12px 10px}
+  .kpi .k{font-size:8px;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi .v{font-size:28px;margin-top:8px;white-space:nowrap}
+  .kpi .v span{font-size:10px;margin-left:4px}
+  .kpi .d{font-size:9px;line-height:1.5;text-wrap:balance}
+}
+@media (max-width:360px){
+  .kpi{padding:10px 8px}
+  .kpi .k{font-size:7px;letter-spacing:0}
+  .kpi .v{font-size:23px}
+  .kpi .v span{font-size:9px;margin-left:3px}
+  .kpi .d{font-size:8px;line-height:1.45}
 }
 
 /* ---------- 年代分布柱图：九列严格等分，窄屏标签缩字保持单行（不溢出、柱底同一基线） ---------- */
@@ -1492,6 +1520,8 @@ const DATA = {"meta":{"year":2026,"n":143,"tv":7,"shorts":3,"first":"2026-01-02"
 /* ===== 年末只需要改这里：festivals(电影节数字) 与 top10(年度十佳) ===== */
 const CONFIG = {
   "posterDir": "海报",
+  "posterRepo": "HJQSculptingInTime/Image-link",
+  "posterFolder": "2026.poster",
   "posterExts": [
     "jpg",
     "jpeg",
@@ -1549,6 +1579,7 @@ const CONFIG = {
     {
       "rank": 1,
       "t": "可能的爱",
+      "poster": "Possible.Love.2026.poster.jpeg",
       "dir": "李沧东",
       "cast": "全度妍/薛景求/赵寅成",
       "runtime": null,
@@ -1558,6 +1589,7 @@ const CONFIG = {
       "rank": 2,
       "tie": true,
       "t": "故土",
+      "poster": "Fatherland.2026.poster.jpeg",
       "dir": "帕维乌·帕夫利科夫斯基",
       "cast": "",
       "quote": ""
@@ -1566,6 +1598,7 @@ const CONFIG = {
       "rank": 2,
       "tie": true,
       "t": "峡湾",
+      "poster": "Fjord.2026.poster.jpeg",
       "dir": "克里斯蒂安·蒙吉",
       "cast": "",
       "quote": ""
@@ -1573,6 +1606,7 @@ const CONFIG = {
     {
       "rank": 4,
       "t": "一切如你所见",
+      "poster": "You.Can.See.Everything.2026.poster.jpeg",
       "dir": "内森·菲尔德 / 兰斯·奥本海姆",
       "cast": "",
       "quote": ""
@@ -1580,6 +1614,7 @@ const CONFIG = {
     {
       "rank": 5,
       "t": "她回来的那天",
+      "poster": "The.Day.She.Returns.2026.poster.jpeg",
       "dir": "洪常秀",
       "cast": "宋宣美/赵伦嬉/朴美素",
       "quote": "三段采访加一场表演课，克制而冷静。"
@@ -1587,6 +1622,7 @@ const CONFIG = {
     {
       "rank": 6,
       "t": "女仆日记",
+      "poster": "Le.Journal.d’une.femme.de.chambre.2026.poster.jpeg",
       "dir": "拉杜·裘德",
       "cast": "安娜·杜米特拉斯库/梅兰尼·蒂埃里/樊尚·马凯涅",
       "quote": "日记体蒙太奇，把零碎的生活缝成一部电影。"
@@ -1594,6 +1630,7 @@ const CONFIG = {
     {
       "rank": 7,
       "t": "附带伤亡",
+      "poster": "NAZA.2026.poster.jpeg",
       "dir": "尤瓦尔·亚伯拉罕 / 拉谢尔·瑟尔",
       "cast": "尤瓦尔·亚伯拉罕",
       "quote": ""
@@ -1601,6 +1638,7 @@ const CONFIG = {
     {
       "rank": 8,
       "t": "罗斯",
+      "poster": "Rose.2026.poster.jpeg",
       "dir": "马库斯·施莱泽",
       "cast": "桑德拉·惠勒/卡洛·布劳恩/玛丽莎·格罗瓦尔德",
       "quote": "桑德勒·惠勒的表演封神。"
@@ -1608,6 +1646,7 @@ const CONFIG = {
     {
       "rank": 9,
       "t": "苦涩的圣诞节",
+      "poster": "Amarga.Navidad.2026.poster.jpeg",
       "dir": "佩德罗·阿莫多瓦",
       "cast": "巴巴拉·莱涅/莱昂纳多·斯巴拉格利亚/艾塔娜·桑切斯-希洪",
       "quote": "三层嵌套的「元立方」，看得很开心。"
@@ -1615,6 +1654,7 @@ const CONFIG = {
     {
       "rank": 10,
       "t": "突如其来",
+      "poster": "Soudain.2026.poster.jpeg",
       "dir": "滨口龙介",
       "cast": "维尔日妮·埃菲拉/冈本多绪/长塚京三",
       "quote": ""
@@ -1915,9 +1955,9 @@ $('#y26list').innerHTML = DATA.f26.map(f => `
 function findF26(title) { return DATA.f26.find(f => f.t === title) || null; }
 const HUE = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
 
-function posterHTML(title, sub) {
+function posterHTML(title, sub, file) {
   const h = HUE(title);
-  return `<div class="poster" data-name="${esc(title)}">
+  return `<div class="poster" data-name="${esc(title)}"${file ? ` data-file="${esc(file)}"` : ''}>
     <div class="art" style="--h:${h}">
       <span class="ay">2026</span>
       <span class="ac"></span>
@@ -1944,13 +1984,14 @@ const T10 = CONFIG.top10.map(c => {
     dir: c.dir || (f ? f.dir : '—'),
     cast: c.cast || (f ? f.cast : ''),
     runtime: c.runtime || null, quote: c.quote || '',
+    poster: c.poster || '',
   };
 });
 
 const first = T10[0];
 $('#top10wrap').innerHTML = `
   <div class="p1 reveal">
-    ${posterHTML(first.t, `${first.dir} · 2026`)}
+    ${posterHTML(first.t, `${first.dir} · 2026`, first.poster)}
     <div class="pinfo">
       <div class="rank">NO.01 · 年度最佳</div>
       <h3>${esc(first.t)}</h3>
@@ -1976,15 +2017,29 @@ $('#t10list').innerHTML = T10.slice(1).map(c => `
       <div class="meta">${esc(c.dir)}</div>
       <div class="cast"><span>主演</span>${c.cast ? esc(castShort(c.cast)) : '—'}</div>
     </div>
-    ${posterHTML(c.t, `${c.dir} · 2026`)}
+    ${posterHTML(c.t, `${c.dir} · 2026`, c.poster)}
   </article>`).join('');
 
-$('#posterNote').innerHTML = `※ 海报位置已留好：把图片命名为 <code>《片名》海报.jpg</code>（也支持 png / webp），放进 <code>${CONFIG.posterDir}/</code> 文件夹即可自动替换；找不到图片时显示排版好的占位封面。`;
+const [posterUser, posterRepo] = (CONFIG.posterRepo || '').split('/');
+const posterFolder = (CONFIG.posterFolder || '').replace(/^\/+|\/+$/g, '');
+const posterRaw = posterUser && posterRepo && posterFolder
+  ? `https://raw.githubusercontent.com/${CONFIG.posterRepo}/main/${posterFolder}` : '';
+const posterBases = posterRaw ? [
+  `https://${posterUser.toLowerCase()}.github.io/${posterRepo}/${posterFolder}`,
+  posterRaw,
+] : [];
 
-/* 海报自动加载：海报/《片名》海报.jpg → .png → .webp，全失败则保留占位 */
+$('#posterNote').innerHTML = posterBases.length
+  ? `※ 海报托管于独立图库 <a href="https://github.com/${esc(CONFIG.posterRepo)}/tree/main/${esc(posterFolder)}" target="_blank" rel="noopener">${esc(CONFIG.posterRepo)} / ${esc(posterFolder)}</a>，不占网页仓库容量；加载失败时依次回退本地 <code>${esc(CONFIG.posterDir)}/</code> 与占位封面。`
+  : `※ 海报位置已留好：把图片命名为 <code>《片名》海报.jpg</code>（也支持 png / webp / jpeg），放进 <code>${esc(CONFIG.posterDir)}/</code> 文件夹即可自动替换；找不到图片时显示排版好的占位封面。`;
+
+/* 海报自动加载：每处先试图库（GitHub Pages → raw.githubusercontent.com，均为 GitHub 官方），再试本地，全部失败则保留占位 */
 $$('.poster[data-name]').forEach(p => {
-  const name = p.dataset.name, img = $('img', p);
-  const urls = CONFIG.posterExts.map(ext => encodeURI(`${CONFIG.posterDir}/《${name}》海报.${ext}`));
+  const name = p.dataset.name, file = p.dataset.file, img = $('img', p);
+  const remote = file ? posterBases.map(b => `${b}/${file}`) : [];
+  const local = CONFIG.posterDir
+    ? CONFIG.posterExts.map(ext => `${CONFIG.posterDir}/《${name}》海报.${ext}`) : [];
+  const urls = [...remote, ...local].map(u => encodeURI(u));
   let i = 0;
   const tryNext = () => {
     if (i >= urls.length) return;
