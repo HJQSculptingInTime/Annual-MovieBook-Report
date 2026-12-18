@@ -585,7 +585,7 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
 /* 2—10 名：一行一部，名次、海报、文字三段，行间留足呼吸，读起来像一份放映记录 */
 .t10-list{margin-top:24px;border-top:1px solid var(--line-2)}
 .t10-item{
-  display:grid;grid-template-columns:58px 68px minmax(0,1fr);
+  display:grid;grid-template-columns:58px 84px minmax(0,1fr);
   grid-template-areas:"num pos body";
   align-items:center;gap:0 24px;padding:14px 0;border-bottom:1px solid var(--line-2);
   transition:background .4s;
@@ -595,7 +595,7 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
 .t10-item .num .no{font-family:var(--serif);font-size:32px;line-height:1;color:#cfc4b2;letter-spacing:.02em}
 .t10-item.tie .num .no{color:var(--gold)}
 .t10-item .num .tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--gold);border:1px solid rgba(216,166,87,.42);border-radius:2px;padding:1px 4px;line-height:1.5}
-.t10-item .poster{grid-area:pos;width:68px;aspect-ratio:2/3;border-radius:1px}
+.t10-item .poster{grid-area:pos;width:84px;aspect-ratio:2/3;border-radius:1px}
 .t10-item .poster .pt,.t10-item .poster .ln,.t10-item .poster .py,.t10-item .poster .ac{display:none}
 .t10-item .body{grid-area:body;min-width:0}
 .t10-item .body .ti{display:block;font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.35;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -632,15 +632,15 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
 @media (max-width:980px){
   .dgrid{grid-template-columns:repeat(2,1fr)}
   /* 窄下来时名次、字号、海报一起收，行距保持不变 */
-  .t10-item{grid-template-columns:46px 58px minmax(0,1fr);gap:0 18px;padding:13px 0}
-  .t10-item .poster{width:58px}
+  .t10-item{grid-template-columns:46px 72px minmax(0,1fr);gap:0 18px;padding:13px 0}
+  .t10-item .poster{width:72px}
   .t10-item .body .ti{font-size:19px}
   .p1{grid-template-columns:160px 1fr;gap:20px}
   .scard .meta .mdate{display:none}
 }
 @media (max-width:760px){
-  .t10-item{grid-template-columns:38px 52px minmax(0,1fr);gap:0 16px}
-  .t10-item .poster{width:52px}
+  .t10-item{grid-template-columns:38px 64px minmax(0,1fr);gap:0 16px}
+  .t10-item .poster{width:64px}
   .t10-item .num .no{font-size:26px}
   .t10-item .body .ti{font-size:17.5px}
   .t10-item .body .meta,.t10-item .body .cast{font-size:10.5px}
@@ -649,8 +649,8 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
 @media (max-width:640px){
   .dgrid{grid-template-columns:1fr 1fr}
   .sgrid{grid-template-columns:1fr 1fr}
-  .t10-item{grid-template-columns:30px 46px minmax(0,1fr);gap:0 12px;padding:12px 0}
-  .t10-item .poster{width:46px}
+  .t10-item{grid-template-columns:30px 56px minmax(0,1fr);gap:0 12px;padding:12px 0}
+  .t10-item .poster{width:56px}
   .t10-item .num .no{font-size:23px}
   .t10-item .body .ti{font-size:16px}
   .t10-item .body .meta{font-size:10px;line-height:1.65}
@@ -1581,9 +1581,9 @@ const CONFIG = {
       "t": "可能的爱",
       "poster": "Possible.Love.2026.poster.jpeg",
       "dir": "李沧东",
-      "cast": "全度妍/薛景求/赵寅成",
-      "runtime": null,
-      "quote": "爱死李沧东！预定我的年度最佳。完美的元电影，把「共情」本身也拍成了表演。"
+      "cast": "全度妍/薛景求/赵寅成/赵汝贞",
+      "runtime": 164,
+      "quote": "跨阶层的\"凝视\"与伦理反思。劳工创伤与阶级差异延伸至婚姻、欲望与凝视的探讨。"
     },
     {
       "rank": 2,
@@ -1591,7 +1591,7 @@ const CONFIG = {
       "t": "故土",
       "poster": "Fatherland.2026.poster.jpeg",
       "dir": "帕维乌·帕夫利科夫斯基",
-      "cast": "",
+      "cast": "桑德拉·惠勒/汉斯·齐施勒",
       "quote": ""
     },
     {
@@ -1600,7 +1600,7 @@ const CONFIG = {
       "t": "峡湾",
       "poster": "Fjord.2026.poster.jpeg",
       "dir": "克里斯蒂安·蒙吉",
-      "cast": "",
+      "cast": "塞巴斯蒂安·斯坦/雷娜特·赖因斯夫",
       "quote": ""
     },
     {
@@ -1609,6 +1609,7 @@ const CONFIG = {
       "poster": "You.Can.See.Everything.2026.poster.jpeg",
       "dir": "内森·菲尔德 / 兰斯·奥本海姆",
       "cast": "",
+      "castLabel": "出镜",
       "quote": ""
     },
     {
@@ -1616,7 +1617,7 @@ const CONFIG = {
       "t": "她回来的那天",
       "poster": "The.Day.She.Returns.2026.poster.jpeg",
       "dir": "洪常秀",
-      "cast": "宋宣美/赵伦嬉/朴美素",
+      "cast": "宋宣美",
       "quote": "三段采访加一场表演课，克制而冷静。"
     },
     {
@@ -1624,7 +1625,7 @@ const CONFIG = {
       "t": "女仆日记",
       "poster": "Le.Journal.d’une.femme.de.chambre.2026.poster.jpeg",
       "dir": "拉杜·裘德",
-      "cast": "安娜·杜米特拉斯库/梅兰尼·蒂埃里/樊尚·马凯涅",
+      "cast": "安娜·杜米特拉斯库",
       "quote": "日记体蒙太奇，把零碎的生活缝成一部电影。"
     },
     {
@@ -1633,6 +1634,7 @@ const CONFIG = {
       "poster": "NAZA.2026.poster.jpeg",
       "dir": "尤瓦尔·亚伯拉罕 / 拉谢尔·瑟尔",
       "cast": "尤瓦尔·亚伯拉罕",
+      "castLabel": "出镜",
       "quote": ""
     },
     {
@@ -1640,7 +1642,7 @@ const CONFIG = {
       "t": "罗斯",
       "poster": "Rose.2026.poster.jpeg",
       "dir": "马库斯·施莱泽",
-      "cast": "桑德拉·惠勒/卡洛·布劳恩/玛丽莎·格罗瓦尔德",
+      "cast": "桑德拉·惠勒",
       "quote": "桑德勒·惠勒的表演封神。"
     },
     {
@@ -1648,7 +1650,7 @@ const CONFIG = {
       "t": "苦涩的圣诞节",
       "poster": "Amarga.Navidad.2026.poster.jpeg",
       "dir": "佩德罗·阿莫多瓦",
-      "cast": "巴巴拉·莱涅/莱昂纳多·斯巴拉格利亚/艾塔娜·桑切斯-希洪",
+      "cast": "巴巴拉·莱涅/莱昂纳多·斯巴拉格利亚",
       "quote": "三层嵌套的「元立方」，看得很开心。"
     },
     {
@@ -1656,7 +1658,7 @@ const CONFIG = {
       "t": "突如其来",
       "poster": "Soudain.2026.poster.jpeg",
       "dir": "滨口龙介",
-      "cast": "维尔日妮·埃菲拉/冈本多绪/长塚京三",
+      "cast": "维尔日妮·埃菲拉/冈本多绪",
       "quote": ""
     }
   ]
@@ -1983,6 +1985,7 @@ const T10 = CONFIG.top10.map(c => {
     rank: c.rank, tie: !!c.tie, t: c.t,
     dir: c.dir || (f ? f.dir : '—'),
     cast: c.cast || (f ? f.cast : ''),
+    castLabel: c.castLabel || '主演',
     runtime: c.runtime || null, quote: c.quote || '',
     poster: c.poster || '',
   };
@@ -2015,7 +2018,7 @@ $('#t10list').innerHTML = T10.slice(1).map(c => `
     <div class="body">
       <span class="ti">${esc(c.t)}</span>
       <div class="meta">${esc(c.dir)}</div>
-      <div class="cast"><span>主演</span>${c.cast ? esc(castShort(c.cast)) : '—'}</div>
+      <div class="cast"><span>${esc(c.castLabel)}</span>${c.cast ? esc(castShort(c.cast)) : '—'}</div>
     </div>
     ${posterHTML(c.t, `${c.dir} · 2026`, c.poster)}
   </article>`).join('');
