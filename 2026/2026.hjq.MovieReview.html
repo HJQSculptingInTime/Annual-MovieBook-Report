@@ -628,58 +628,6 @@ body.focus-mode .hero{align-items:flex-start;padding-top:76px}
 .foot-note code{color:var(--gold);font-family:var(--mono);background:rgba(216,166,87,.08);padding:1px 6px;border-radius:2px}
 .foot-note a{color:var(--gold);text-decoration:none;border-bottom:1px solid rgba(216,166,87,.35)}
 
-/* ---- 07 新片专题 · 翻页式独立页 ----
-   整节是一张占满视口的「纸页」：滚到本节顶部时像换到下一页，页内自己的内容可以继续滚；
-   滚到页底后再继续下滑，这一页才整页翻走、露出 08。 */
-#s07.page-sec{
-  max-width:none;margin:0;padding:0;border-top:0;background:#0b0b0e;
-  --pageHead:152px;
-}
-@media (max-width:640px){#s07.page-sec{--pageHead:142px}}
-@media (max-width:360px){#s07.page-sec{--pageHead:136px}}
-#s07 .page-pin{
-  position:sticky;top:0;height:var(--pgVh,100vh);overflow:hidden;isolation:isolate;
-  background:
-    radial-gradient(1100px 620px at 50% -8%, rgba(216,166,87,.10), transparent 64%),
-    radial-gradient(760px 480px at 90% 106%, rgba(193,85,74,.055), transparent 62%),
-    linear-gradient(180deg,#0e0e13 0%,#0a0a0e 44%,#09090c 100%);
-  box-shadow:0 -46px 90px -28px rgba(0,0,0,.9), 0 -1px 0 rgba(216,166,87,.32);
-}
-#s07 .page-pin::before{
-  content:"";position:absolute;left:0;right:0;top:0;height:1px;z-index:9;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(216,166,87,.55) 20%,rgba(240,207,149,.9) 50%,rgba(216,166,87,.55) 80%,transparent);
-}
-#s07 .page-pin::after{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.04'/></svg>");
-}
-#s07 .page-sheet{
-  position:relative;z-index:2;max-width:var(--max);margin:0 auto;padding:0 28px;
-  transform-origin:50% 62%;will-change:transform,opacity;
-}
-#s07 .stage{height:var(--pgVh,100vh)}
-#s07 .stage.compact{height:var(--pageHead)}
-#s07 .y26-body{padding-bottom:78px}
-#s07.page-sec.instant .stage,
-#s07.page-sec.instant .stage-num{transition:none!important}
-.page-turn-cue{
-  position:absolute;left:50%;bottom:14px;z-index:8;pointer-events:none;
-  display:flex;flex-direction:column;align-items:center;gap:6px;
-  transform:translate(-50%,10px);opacity:0;transition:opacity .28s ease,transform .28s ease;white-space:nowrap;
-  font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;text-indent:.3em;color:var(--dim-2);
-}
-.page-turn-cue::before{
-  content:"";position:absolute;left:50%;bottom:-14px;width:100vw;height:92px;transform:translateX(-50%);z-index:-1;pointer-events:none;
-  background:linear-gradient(to top,rgba(8,8,10,.96) 34%,rgba(8,8,10,.72) 62%,rgba(8,8,10,0));
-}
-.page-turn-cue i{display:block;width:1px;height:20px;background:linear-gradient(var(--gold),transparent)}
-.page-pin.is-in .page-turn-cue{opacity:.85;transform:translate(-50%,0)}
-.page-pin.is-in .page-turn-cue i{animation:pgdrop 2s ease-in-out infinite}
-@keyframes pgdrop{0%,100%{opacity:.2;transform:scaleY(.45);transform-origin:top}50%{opacity:.95;transform:scaleY(1)}}
-@media (max-width:640px){
-  #s07 .page-sheet{padding:0 20px}
-}
-
 /* ---- responsive ---- */
 @media (max-width:980px){
   .dgrid{grid-template-columns:repeat(2,1fr)}
@@ -1443,10 +1391,8 @@ body.touch .darkness{display:none}
   <div class="facts" id="decadeFacts"><div class="fact reveal" style="--d:0s"><h4>Oldest</h4><p>最老的一部是 <b>1935</b> 年的片子</p></div><div class="fact reveal" style="--d:0.07s"><h4>Peak</h4><p><b>2020–25</b> 最多，共 40 部</p></div><div class="fact reveal" style="--d:0.14s"><h4>Age</h4><p>平均片龄 <b>20.0</b> 年</p></div></div>
 </section>
 
-<!-- 07 2026 新片专题（翻页式独立页：整屏切入，内部滚完再翻走） -->
-<section id="s07" class="page-sec">
-  <div class="page-pin">
-    <div class="page-sheet" id="pageSheet">
+<!-- 07 2026 新片专题 -->
+<section id="s07">
   <div class="stage" id="stage">
     <div class="dock-eng">SPECIAL REPORT · 2026 IN CINEMA</div>
     <div class="stage-dock"><b id="dockN">22</b><span class="unit">部</span><span class="ttl">2026 新片<i>·</i>年度专题</span></div>
@@ -1538,9 +1484,6 @@ body.touch .darkness{display:none}
   <span class="chip " title="玛丽·克鲁泽">温柔的怪物 <em style="font-style:normal;color:var(--dim-2);font-size:9px">★★</em></span>
   <span class="chip " title="阿斯加·法哈蒂">平行故事 <em style="font-style:normal;color:var(--dim-2);font-size:9px">★★★★</em></span>
   <span class="chip s5" title="尤瓦尔·亚伯拉罕">附带伤亡 <em style="font-style:normal;color:var(--dim-2);font-size:9px">★★★★★</em></span></div>
-  </div>
-    </div>
-    <div class="page-turn-cue" aria-hidden="true"><span>继续下滑 · 翻至下一页</span><i></i></div>
   </div>
 </section>
 
@@ -1933,14 +1876,13 @@ const stageBig = $('#stageBig');
 const stage = $('#stage');
 $('#dockN').textContent = M.n26;
 let stageStarted = false;
-let stageTimer = 0;
 
 function playStage() {
   if (stageStarted) return;
   stageStarted = true;
   countUp(stageBig, M.n26, 1100);
   // 数字长完 → 自动收缩归位成标题，不留空白
-  stageTimer = setTimeout(() => { stageTimer = 0; stageBig.textContent = fmt(M.n26); stage.classList.add('compact'); }, 1100 + 520);
+  setTimeout(() => stage.classList.add('compact'), 1100 + 520);
 }
 
 const stageIO = new IntersectionObserver(es => {
@@ -2009,75 +1951,6 @@ $('#cmp26').innerHTML = `
 
 $('#y26list').innerHTML = DATA.f26.map(f => `
   <span class="chip ${f.r === 5 ? 's5' : ''}" title="${esc(f.dir)}">${esc(f.t)} <em style="font-style:normal;color:var(--dim-2);font-size:9px">${'★'.repeat(f.r || 0)}</em></span>`).join('');
-
-/* ---------- 07 翻页式独立页 ----------
-   07 新片专题装进一张 100vh 的 sticky 纸页：外层滚动的距离被换算成页内内容的位移，
-   页内读完后继续下滑，sticky 纸页随外层自然离开，露出 08，像翻过一页。 */
-(function pageTurn() {
-  const sec = document.getElementById('s07');
-  if (!sec) return;
-  const pin = $('.page-pin', sec);
-  const sheet = $('#pageSheet', sec);
-  const body = $('.y26-body', sec);
-  let pMax = 0, vh = 0, ticking = false;
-
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-
-  function measure() {
-    vh = window.innerHeight;
-    sec.style.setProperty('--pgVh', vh + 'px');
-    const head = parseFloat(getComputedStyle(sec).getPropertyValue('--pageHead')) || 152;
-    const finalH = Math.max(vh, Math.ceil(head + body.offsetHeight));
-    sec.style.height = finalH + 'px';
-    pMax = finalH - vh;
-    render();
-  }
-
-  function render() {
-    ticking = false;
-    const top = sec.getBoundingClientRect().top;
-    // 页内进度：外层滚过 0 → pMax，对应内容从页顶滚到页底
-    const p = clamp(-top, 0, pMax);
-
-    // 一进入页内滚动就立刻收掉大数字封面，避免高度过渡打断翻页手感
-    if (top < -2 && !stage.classList.contains('compact')) {
-      if (stageTimer) { clearTimeout(stageTimer); stageTimer = 0; }
-      stageStarted = true;
-      stageBig.textContent = fmt(M.n26);
-      sec.classList.add('instant');
-      stage.classList.add('compact');
-    }
-
-    // 切入：本节从下方整页推上来时，纸页略缩小、略淡 → 落定为满屏
-    const enter = top > 0 ? clamp(1 - top / vh, 0, 1) : 1;
-    // 离开：页内滚到底后继续下滑时，纸页整页向上滑走并略微淡出
-    const exit = pMax > 0 ? clamp((-top - pMax) / vh, 0, 1) : (top < 0 ? clamp(-top / vh, 0, 1) : 0);
-
-    let tf = '';
-    if (p > 0) tf += `translate3d(0,${(-p).toFixed(2)}px,0) `;
-    if (enter < 1) tf += `translate3d(0,${((1 - enter) * 24).toFixed(2)}px,0) scale(${(0.94 + 0.06 * enter).toFixed(4)}) `;
-    if (exit > 0) tf += `translate3d(0,${(-exit * vh * 0.10).toFixed(2)}px,0) scale(${(1 - 0.05 * exit).toFixed(4)}) `;
-    sheet.style.transform = tf;
-
-    let op = 1;
-    if (enter < 1) op = 0.35 + 0.65 * enter;
-    if (exit > 0) op = 1 - 0.5 * exit;
-    sheet.style.opacity = op < 0.999 ? op.toFixed(3) : '';
-
-    pin.classList.toggle('is-in', top <= 1 && (pMax === 0 || top >= -pMax - 1));
-    pin.style.pointerEvents = (enter < 0.6) ? 'none' : '';
-  }
-
-  function onPageScroll() {
-    if (!ticking) { ticking = true; requestAnimationFrame(render); }
-  }
-
-  addEventListener('scroll', onPageScroll, { passive: true });
-  addEventListener('resize', measure);
-  if (window.ResizeObserver) new ResizeObserver(() => measure()).observe(body);
-  window.addEventListener('load', measure);
-  measure();
-})();
 
 /* ---------- 08 年度十佳 ---------- */
 function findF26(title) { return DATA.f26.find(f => f.t === title) || null; }
